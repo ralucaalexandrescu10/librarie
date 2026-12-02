@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ro">
+    <head>
+        <!-- Task 2: Encoding, viewport, autor, cuvinte cheie, descriere si titlu -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Alexandrescu Andreea Raluca">
+    <meta name="keywords" content="librarie online, carti, lectura, Libraria Pagini Vii, beletristica, stiinta, istorie, edituri">
+    <meta name="description" content="Libraria Pagini Vii ofera carti de beletristica, stiinta, istorie si dezvoltare personala, cu livrare rapida prin curier si evenimente literare.">
+    <title>Librăria Pagini Vii</title>
+
+    <!-- Task 4: Favicon in resurse/ico si culoarea tile-ului -->
+    <link rel="icon" type="image/png" href="./resurse/ico/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="./resurse/ico/favicon.svg">
+    <link rel="shortcut icon" href="./resurse/ico/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="./resurse/ico/apple-touch-icon.png">
+    <link rel="manifest" href="./resurse/ico/site.webmanifest">
+    <meta name="msapplication-TileColor" content="#8B2635">
+        
+
+    </head>
+    <body>
+        <header>
+        <!-- Task 7: Heading acompaniat de subtitlu folosind tagul hgroup -->
+        <hgroup>
+            <h1>Librăria Pagini Vii</h1>
+            <p>Librărie online cu cărți, lectură și evenimente literare</p>
+        </hgroup>
+
+<!-- Task 8: Sistem de navigare in header (nav cu ul/li si submeniu imbricat pentru Acasa) -->
+        <nav>
+            <ul>
+                <li>
+                    <a href="#welcome">Acasă</a>
+                    <ul>
+                        <li><a href="#welcome">Bine ați venit</a></li>
+                        <li><a href="#promotii">Promoții</a></li>
+                        <li><a href="#orar">Orar librărie</a></li>
+                        <li><a href="#evenimente">Evenimente</a></li>
+                        <li><a href="#recenzii-video">Recenzii video</a></li>
+                        <li><a href="#intrebari">Întrebări frecvente</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">Despre noi</a>
+                    <ul>
+                        <li><a href="#">Prezentare</a></li>
+                        <li><a href="#">Istoric</a></li>
+                        <li><a href="#">Motivație</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#produse">Produse</a>
+                    <ul>
+                        <li><a href="#">Toate</a></li>
+                        <li><a href="#">Beletristică</a></li>
+                        <li><a href="#">Știință</a></li>
+                        <li><a href="#">Istorie</a></li>
+                        <li><a href="#">Dezvoltare personală</a></li>
+                        <li><a href="#">Copii</a></li>
+                    </ul>
+                </li>
+                <li><a href="#">Galerie</a></li>
+                <li><a href="#subsol">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+        
+        <main>
+        <!-- Task 6: Sectiuni principale (h2) si subsectiuni imbricate (h3) -->
+<!-- Sectiunea 1 (Task 6: 2 subsectiuni + Task 9: taguri de grupare p, blockquote, dl) -->
+        <section id="welcome">
+            <h2>Bine ați venit la Librăria Pagini Vii</h2>
+            <p>Bine ați venit în <b>librăria online</b> unde fiecare pagină deschide o nouă lume a <b>lecturii</b>. La <b>Librăria Pagini Vii</b> poți să <b>cumperi cărți</b> tipărite de la cele mai apreciate <b>edituri</b>, cu <b>livrare cărți</b> rapidă oriunde în țară.</p>
+<!-- Task 11: Imagine responsive cu picture, figure, figcaption si atributul title -->
+            <figure>
+                <picture>
+                    <source srcset="./resurse/imagini/librarie-mica.jpg" media="(max-width: 700px)">
+                    <source srcset="./resurse/imagini/librarie-medie.jpg" media="(max-width: 1100px)">
+                    <img src="./resurse/imagini/librarie-mare.jpg" alt="Rafturi cu cărți în Librăria Pagini Vii" title="Colecția de cărți și spațiul de lectură al Librăriei Pagini Vii">
+                </picture>
+                <figcaption>Atmosfera de lectură și selecția de volume din Librăria Pagini Vii.</figcaption>
+            </figure>
+            <!-- Task 9: Tagul de grupare blockquote pentru un citat lung despre lectura -->
+            <blockquote>
+                <p>„O cameră fără cărți este ca un trup fără suflet. Lectura ne oferă libertatea de a călători în timp și spațiu fără să părăsim fotoliul preferat.”</p>
+            </blockquote>
+
+            <section>
+                <h3>Despre colecția noastră de cărți</h3>
+                <p>Selectăm atent volume de <b>beletristică</b>, <b>știință</b> și <b>istorie</b>, alături de <b>oferte cărți</b> și pachete tematice.</p>
+                
+                <!-- Task 9: Tagul de grupare dl (lista de definitii cu dt si dd) -->
+                <dl>
+                    <dt>Ediție broșată (Paperback)</dt>
+                    <dd>Volum cu copertă flexibilă, ușor și practic pentru lectura zilnică.</dd>
+
+                    <dt>Ediție cartonată (Hardcover)</dt>
+                    <dd>Volum cu copertă rigidă și cusătură rezistentă, ideal pentru colecționari și cadouri.</dd>
+
+                    <dt>Ediție de colecție</dt>
+                    <dd>Tipărită pe hârtie specială, cu ilustrații și prefață critică semnată de specialiști.</dd>
+                </dl>
+            </section>
+
+            <section>
+                <h3>Livrare și recomandări personalizate</h3>
+                <p>Oferim <b>livrare cărți</b> prin curier în 24–48 de ore și <b>reduceri librărie</b> în fiecare weekend.</p>
+            </section>
+        </section>
+<!-- Sectiunea 2 (Task 6: 2 subsectiuni + Task 12: 4 taguri inline la alegere) -->
+        <section id="promotii">
+            <h2>Promoții și oferte speciale</h2>
+            <p>Profită de <strong>reduceri librărie</strong> valabile doar în acest weekend, conform regulii: <q>O carte bună la preț redus este cel mai bun cadou</q>.</p>
+
+            <section>
+                <h3>Reduceri de weekend la beletristică</h3>
+                <p>Pachetul de <b>beletristică</b> și <b>literatură clasică</b> are acum prețul redus de la <s>85 lei</s> la <ins>59 lei</ins>, cu <b>livrare cărți</b> inclusă.</p>
+            </section>
+
+            <section>
+                <h3>Pachete tematice de lectură</h3>
+                <p>Cumpără pachete de câte trei <b>cărți</b> din colecțiile de <b>știință</b> sau <b>istorie</b> la preț avantajos.</p>
+            </section>
+        </section>
+         
+         
+            
+ 
+
+        <!-- Sectiunea 3 (cu 3 subsectiuni) -->
+        <section id="produse">
+            <h2>Categorii de cărți</h2>
+            <p>Explorează oferta completă din librăria noastră online.</p>
+
+            <section>
+                <h3>Beletristică și literatură clasică</h3>
+                <p>Romane premiate, poezie, teatru și literatură universală.</p>
+            </section>
+
+            <section>
+                <h3>Știință și tehnologie</h3>
+                <p>Cărți de popularizare a științei, informatică, matematică și fizică.</p>
+            </section>
+
+            <section>
+                <h3>Istorie și filosofie</h3>
+                <p>Lucrări de istorie universală, istoria României și eseuri filosofice.</p>
+            </section>
+            <!-- Task 13 (subpunctele 1, 2, 4, 5): Link extern tab nou, link cu #id si wbr, link cu imagine si link download -->
+            <p>
+                Pentru recomandări literare internaționale și recenzii, vizitează portalul 
+                <a href="https://www.goodreads.com/" target="_blank">Goodreads (comunitate internațională de lectură)</a>.
+            </p>
+
+            <p>
+                Consultă regulamentul oficial privind drepturile de autor și ISBN-ul cărților la adresa: 
+                <a href="https://ro.wikipedia.org/wiki/International_Standard_Book_Number#Structura_unui_cod_ISBN" target="_blank">
+                    https://ro.wikipedia.org/<wbr>wiki/<wbr>International_Standard_Book_Number<wbr>#Structura_unui_cod_ISBN
+                </a>.
+            </p>
+
+            <p>
+                Click pe imaginea de mai jos pentru a deschide fotografia librăriei la rezoluție mare în fereastra curentă:
+                <br>
+                <a href="./resurse/imagini/librarie-mare.jpg">
+                    <img src="./resurse/imagini/librarie-mica.jpg" alt="Previzualizare Librăria Pagini Vii" title="Click pentru a mări imaginea librăriei">
+                </a>
+            </p>
+
+            <p>
+                <a href="./resurse/imagini/librarie-mare.jpg" download="brosura_libraria_pagini_vii.jpg">
+                    Descarcă imaginea de prezentare a Librăriei Pagini Vii
+                </a>
+            </p>
+        </section>
+
+        <!-- Sectiunea 4 (pentru Task 11: Tabel orar) -->
+        <section id="orar">
+            <h2>Orar și livrări</h2>
+            <p>Programul librăriei fizice și al procesării comenzilor online pentru <b>Librăria Pagini Vii</b>:</p>
+
+            <table>
+                <caption>Programul de funcționare și livrările Librăriei Pagini Vii</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Ziua / Perioada</th>
+                        <th scope="col">Program librărie</th>
+                        <th scope="col">Expediere comenzi</th>
+                        <th scope="col">Observații</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Luni – Miercuri</td>
+                        <td>09:00 – 20:00</td>
+                        <td>Până la ora 16:00</td>
+                        <td>Livrare standard în 24–48h</td>
+                    </tr>
+                    <tr>
+                        <td>Joi – Vineri</td>
+                        <td>09:00 – 21:00</td>
+                        <td>Până la ora 17:00</td>
+                        <td>Ridicare personală fără programare</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2">Sâmbătă – Duminică</td>
+                        <td>10:00 – 18:00</td>
+                        <td>Fără expediere curier</td>
+                        <td>Club de lectură și lansări (Sâmbătă)</td>
+                    </tr>
+                    <tr>
+                        <td>10:00 – 16:00</td>
+                        <td>Fără expediere curier</td>
+                        <td>Comenzile online intră Luni dimineață</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td>Total săptămânal</td>
+                        <td>7 zile / săptămână</td>
+                        <td>5 zile / săptămână</td>
+                        <td>Suport clienți activ zilnic</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </section> 
+        <!-- Sectiunea 5 (pentru Task 12: Evenimente + Anunturi) -->
+        <section id="evenimente">
+             
+            <h2>Evenimente și anunțuri culturale</h2>
+            <p>Te așteptăm la următoarele <b>lansări de carte</b> și întâlniri ale <b>clubului de lectură</b> organizate la <b>Librăria Pagini Vii</b>:</p>
+            <ul>
+                <li>
+                    <time datetime="2026-12-12T18:00">12 decembrie 2026, ora 18:00</time> — <b>Seară de lansare de carte: Literatură română contemporană</b> - prezentare de volum, sesiune de întrebări cu autorul și autografe pentru cititori.
+                </li>
+                <li>
+                    <time datetime="2026-12-19T11:30">19 decembrie 2026, ora 11:30</time> — <b>Atelier de lectură și povești ilustrate pentru copii</b> - lectură interactivă și recomandări de cărți pentru cei mici.
+                </li>
+                <li>
+                    <time datetime="2027-01-16T17:00">16 ianuarie 2027, ora 17:00</time> — <b>Întâlnirea lunară a clubului de lectură</b> - dezbatere deschisă despre romanele clasice și moderne preferate ale comunității noastre.
+                </li>
+            </ul>
+             <div>
+                <p>
+                    Ocupare „Seară de lansare de carte” (8 / 40 locuri):
+                    <meter min="0" max="40" low="12" high="32" optimum="35" value="8">8 din 40 locuri</meter>
+                </p>
+                <p>
+                    Ocupare „Întâlnirea lunară a clubului de lectură” (36 / 40 locuri):
+                    <meter min="0" max="40" low="12" high="32" optimum="35" value="36">36 din 40 locuri</meter>
+                </p>
+            </div>
+        </section>
+        
+        <!-- Sectiunea 6 (Task 14: iframe YouTube cu 3 linkuri care se deschid in iframe) -->
+        <section id="recenzii-video">
+            <h2>Recomandări și recenzii video</h2>
+            <p>Urmărește prezentările video despre lectură, istoria cărților și recomandările <b>Librăriei Pagini Vii</b>:</p>
+
+             <div>
+                <a href="https://www.youtube.com/embed/M7lc1UVf-VE" target="ifr-video">Prezentare YouTube Developers</a>
+                <a href="https://www.youtube.com/embed/aqz-KE-bpKQ" target="ifr-video">Animație Big Buck Bunny</a>
+                <a href="https://www.youtube.com/embed/YE7VzlLtp-4" target="ifr-video">Scurtmetraj Big Buck Bunny</a>
+            </div>
+
+            <iframe name="ifr-video" width="560" height="315" src="https://www.youtube.com/embed/M7lc1UVf-VE" title="Prezentări și recenzii video - Librăria Pagini Vii" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </section>
+        <!-- Sectiunea 7 (Task 16: Zone interactive details si summary - Intrebari frecvente) -->
+        <section id="faq">
+            <h2>Întrebări frecvente</h2>
+            <p>Află rapid răspunsurile la cele mai comune întrebări despre comenzile și serviciile <b>Librăriei Pagini Vii</b>:</p>
+
+            <details>
+                <summary>Cum pot ridica personal o comandă din librărie?</summary>
+                <p>După confirmarea comenzii, poți veni în timpul programului de funcționare și ridica pachetul la casa de marcat, fără taxe suplimentare.</p>
+            </details>
+
+            <details>
+                <summary>În cât timp se expediază cărțile aflate pe stoc?</summary>
+                <p>Comenzile plasate în zilele lucrătoare înainte de ora limită pleacă în aceeași zi, iar livrarea durează de regulă 24–48 de ore.</p>
+            </details>
+
+            <details>
+                <summary>Pot returna o carte dacă a ajuns deteriorată sau am comandat greșit?</summary>
+                <p>Da, ai la dispoziție 14 zile calendaristice de la primirea coletului pentru retur sau schimb, cu condiția ca volumul să fie în stare bună.</p>
+            </details>
+
+            <details>
+                <summary>Cum mă pot înscrie la clubul de lectură și la evenimente?</summary>
+                <p>Participarea este deschisă cititorilor; poți consulta datele din secțiunea de evenimente și anunța prezența direct la librărie sau prin e-mail.</p>
+            </details>
+        </section>
+    </main>   
+        <footer id="subsol">
+            <address>
+                Telefon: <a href="tel:+40210000123">+40 21 000 0123</a><br>
+                Adresă: <a href="https://www.google.com/maps/search/?api=1&amp;query=Facultatea+de+Matematica+si+Informatica+Bucuresti" target="_blank" rel="noopener noreferrer">Strada Lecturii nr. 14, sector 1<br>București, cod poștal 010014</a><br>
+                E-mail: <a href="mailto:contact@paginivii-exemplu.ro">contact@paginivii-exemplu.ro</a><br>
+                Chat: <a href="https://wa.me/40700000123" target="_blank" rel="noopener noreferrer">Scrie-ne pe WhatsApp</a>
+            </address>
+<small>
+                &copy; Librăria Pagini Vii. Toate drepturile rezervate. Pagină creată la data de
+                <time datetime="2026-12-01">1 decembrie 2026</time>.
+            </small>
+            <!-- Task 13.3: Link in footer catre inceputul paginii -->
+            <p><a href="#">Înapoi la începutul paginii</a></p>
+        </footer>
+    </body>
+</html>
