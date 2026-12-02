@@ -1,0 +1,24 @@
+body {
+  --culoare-principala: #8C764E;
+  --culoare-secundara-1: #8C6E4F;
+  --culoare-secundara-2: #8C7E4F;
+  --culoare-border: #8C634F;
+  --culoare-highlight: #8C864F;
+  --culoare-text-deschis: #FFFDF9;
+
+  background-color: var(--culoare-secundara-2);
+  color: var(--culoare-text-deschis);
+}
+
+a,
+a:visited {
+  color: var(--culoare-text-deschis);
+}
+
+a:hover {
+  color: var(--culoare-principala);
+}
+
+section {
+  border-color: var(--culoare-border);
+}

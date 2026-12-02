@@ -1,0 +1,14 @@
+ SCHEMA CROMATICA  
+
+Tip armonie: Analogous (5 culori)
+Culoare principala (mijloc): #8C764E
+
+Culorile schemei:
+- Culoare principala (mijloc): #8C764E
+- Culoare secundara 1: #8C6E4F
+- Culoare secundara 2: #8C7E4F
+- Culoare accent / border: #8C634F
+- Culoare secundara 3 / highlight: #8C864F
+
+Motivatia alegerii (tema site-ului si psihologia culorilor):
+Site-ul are ca tema o librarie ("Libraria Pagini Vii"), iar paleta aleasa reuneste tonuri calde de pamant, lemn, bronz si oliv-muschi. Din punct de vedere tematic, aceste nuante trimit natural catre atmosfera linistita a unei librarii, a rafturilor din lemn si a paginilor tiparite. Din perspectiva psihologiei culorilor, tonurile calde si naturale induc calm, confort, stabilitate si concentrare pentru lectura, fara a obosi privirea vizitatorului.
