@@ -22,3 +22,131 @@ a:hover {
 section {
   border-color: var(--culoare-border);
 }
+html {
+  font-size: 16px;
+  transition: font-size 0.3s ease;
+}
+
+body {
+  --culoare-principala: #8C764E;
+  --culoare-secundara-1: #8C6E4F;
+  --culoare-secundara-2: #8C7E4F;
+  --culoare-border: #8C634F;
+  --culoare-highlight: #8C864F;
+  --culoare-text-deschis: #FFFDF9;
+
+  background-color: var(--culoare-secundara-2);
+  color: var(--culoare-text-deschis);
+  font-size: 1rem;
+  margin: 0;
+}
+
+.grid-main {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+  grid-template-columns: 1fr 2fr 1fr;
+  grid-template-areas:
+    "zona1 zona1 zona1"
+    "zona3 zona2 zona4"
+    "zona8 zona8 zona8"
+    "zona7 zona5 zona6";
+}
+
+.zona1 { grid-area: zona1; }
+.zona2 { grid-area: zona2; }
+.zona3 { grid-area: zona3; }
+.zona4 { grid-area: zona4; }
+.zona5 { grid-area: zona5; }
+.zona6 { grid-area: zona6; }
+.zona7 { grid-area: zona7; }
+.zona8 { grid-area: zona8; }
+
+.grid-main > section,
+.grid-main > aside {
+  background-color: var(--culoare-principala);
+  border: 2px solid var(--culoare-border);
+  padding: 1rem;
+  min-width: 0;
+}
+
+.zona1 h1 {
+  font-size: 1.75rem;
+}
+
+.grid-main h2 {
+  font-size: 1.25rem;
+}
+
+.tabel-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.tabel-scroll table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabel-scroll th,
+.tabel-scroll td {
+  border: 1px solid var(--culoare-border);
+  padding: 0.5rem;
+  text-align: left;
+}
+
+.zona8 {
+  background-color: var(--culoare-secundara-1);
+}
+
+a,
+a:visited {
+  color: var(--culoare-text-deschis);
+}
+
+a:hover {
+  color: var(--culoare-highlight);
+}
+
+/* Ecran mediu: formă diferită de ecranul mare (2 coloane) */
+@media (max-width: 1024px) {
+  html {
+    font-size: 15px;
+  }
+
+  .grid-main {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "zona1 zona1"
+      "zona2 zona8"
+      "zona3 zona4"
+      "zona5 zona6"
+      "zona7 zona7";
+  }
+}
+
+/* Ecran mic: fără coloane (1 coloană) și fără animații */
+@media (max-width: 680px) {
+  html {
+    font-size: 14px;
+  }
+
+  .grid-main {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "zona1"
+      "zona2"
+      "zona3"
+      "zona4"
+      "zona5"
+      "zona6"
+      "zona7"
+      "zona8";
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+  }
+}
