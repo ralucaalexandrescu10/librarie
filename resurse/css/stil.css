@@ -1,33 +1,10 @@
-body {
-  --culoare-principala: #8C764E;
-  --culoare-secundara-1: #8C6E4F;
-  --culoare-secundara-2: #8C7E4F;
-  --culoare-border: #8C634F;
-  --culoare-highlight: #8C864F;
-  --culoare-text-deschis: #FFFDF9;
-
-  background-color: var(--culoare-secundara-2);
-  color: var(--culoare-text-deschis);
-}
-
-a,
-a:visited {
-  color: var(--culoare-text-deschis);
-}
-
-a:hover {
-  color: var(--culoare-principala);
-}
-
-section {
-  border-color: var(--culoare-border);
-}
-html {
+ html {
   font-size: 16px;
   transition: font-size 0.3s ease;
 }
 
 body {
+  /* Culori din schema cromatica */
   --culoare-principala: #8C764E;
   --culoare-secundara-1: #8C6E4F;
   --culoare-secundara-2: #8C7E4F;
@@ -35,16 +12,41 @@ body {
   --culoare-highlight: #8C864F;
   --culoare-text-deschis: #FFFDF9;
 
+  /* Variabile pentru spatiere si padding */
+  --spatiere-laterala: 6%;
+  --gap-grid: 1.25rem;
+  --padding-zona: 1rem;
+  --media-min: 200px;
+  --media-max: 600px;
+
   background-color: var(--culoare-secundara-2);
   color: var(--culoare-text-deschis);
   font-size: 1rem;
   margin: 0;
+  padding-inline: var(--spatiere-laterala);
+}
+
+/* Izolare vizuala: header, footer si zonele din grid */
+header,
+footer,
+.grid-main > section,
+.grid-main > aside {
+  border: 2px solid var(--culoare-border);
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  padding: var(--padding-zona);
+  min-width: 0;
+}
+
+header,
+footer {
+  background-color: var(--culoare-secundara-1);
+  margin-block: 1rem;
 }
 
 .grid-main {
   display: grid;
-  gap: 1rem;
-  padding: 1rem;
+  gap: var(--gap-grid);
   grid-template-columns: 1fr 2fr 1fr;
   grid-template-areas:
     "zona1 zona1 zona1"
@@ -53,21 +55,33 @@ body {
     "zona7 zona5 zona6";
 }
 
-.zona1 { grid-area: zona1; }
-.zona2 { grid-area: zona2; }
+.zona1 {
+  grid-area: zona1;
+  background-color: var(--culoare-principala);
+}
+
+.zona2 {
+  grid-area: zona2;
+  background-color: var(--culoare-secundara-1);
+}
+
+.zona3,
+.zona4,
+.zona5,
+.zona6,
+.zona7 {
+  background-color: var(--culoare-principala);
+}
+
 .zona3 { grid-area: zona3; }
 .zona4 { grid-area: zona4; }
 .zona5 { grid-area: zona5; }
 .zona6 { grid-area: zona6; }
 .zona7 { grid-area: zona7; }
-.zona8 { grid-area: zona8; }
 
-.grid-main > section,
-.grid-main > aside {
-  background-color: var(--culoare-principala);
-  border: 2px solid var(--culoare-border);
-  padding: 1rem;
-  min-width: 0;
+.zona8 {
+  grid-area: zona8;
+  background-color: var(--culoare-highlight);
 }
 
 .zona1 h1 {
@@ -95,8 +109,16 @@ body {
   text-align: left;
 }
 
-.zona8 {
-  background-color: var(--culoare-secundara-1);
+/* Elemente media cu latime in procente, min-width si max-width */
+img,
+video,
+iframe {
+  display: block;
+  width: 100%;
+  min-width: var(--media-min);
+  max-width: var(--media-max);
+  height: auto;
+  border-radius: 8px;
 }
 
 a,
@@ -108,10 +130,17 @@ a:hover {
   color: var(--culoare-highlight);
 }
 
-/* Ecran mediu: formă diferită de ecranul mare (2 coloane) */
+/* Ecran mediu */
 @media (max-width: 1024px) {
   html {
     font-size: 15px;
+  }
+
+  body {
+    --spatiere-laterala: 3%;
+    --gap-grid: 0.9rem;
+    --media-min: 160px;
+    --media-max: 450px;
   }
 
   .grid-main {
@@ -125,10 +154,17 @@ a:hover {
   }
 }
 
-/* Ecran mic: fără coloane (1 coloană) și fără animații */
+/* Ecran mic */
 @media (max-width: 680px) {
   html {
     font-size: 14px;
+  }
+
+  body {
+    --spatiere-laterala: 1%;
+    --gap-grid: 0.6rem;
+    --media-min: 120px;
+    --media-max: 100%;
   }
 
   .grid-main {
@@ -149,4 +185,9 @@ a:hover {
   *::after {
     animation: none !important;
   }
+}
+.playwrite-au-sa-guides-regular {
+  font-family: "Playwrite AU SA Guides", cursive;
+  font-weight: 400;
+  font-style: normal;
 }
