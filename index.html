@@ -251,55 +251,59 @@
         </section>
 
         <!-- Sectiunea 4 (pentru Task 11: Tabel orar) -->
-        <section id="orar">
-            <h2>Orar și livrări</h2>
-            <p>Programul librăriei fizice și al procesării comenzilor online pentru <b>Librăria Pagini Vii</b>:</p>
+         <section id="orar">
+  <h2>Orar și livrări</h2>
+  <p>Programul librăriei fizice și al procesării comenzilor online pentru <b>Librăria Pagini Vii</b>:</p>
 
-            <table>
-                <caption>Programul de funcționare și livrările Librăriei Pagini Vii</caption>
-                <thead>
-                    <tr>
-                        <th scope="col">Ziua / Perioada</th>
-                        <th scope="col">Program librărie</th>
-                        <th scope="col">Expediere comenzi</th>
-                        <th scope="col">Observații</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Luni – Miercuri</td>
-                        <td>09:00 – 20:00</td>
-                        <td>Până la ora 16:00</td>
-                        <td>Livrare standard în 24–48h</td>
-                    </tr>
-                    <tr>
-                        <td>Joi – Vineri</td>
-                        <td>09:00 – 21:00</td>
-                        <td>Până la ora 17:00</td>
-                        <td>Ridicare personală fără programare</td>
-                    </tr>
-                    <tr>
-                        <td rowspan="2">Sâmbătă – Duminică</td>
-                        <td>10:00 – 18:00</td>
-                        <td>Fără expediere curier</td>
-                        <td>Club de lectură și lansări (Sâmbătă)</td>
-                    </tr>
-                    <tr>
-                        <td>10:00 – 16:00</td>
-                        <td>Fără expediere curier</td>
-                        <td>Comenzile online intră Luni dimineață</td>
-                    </tr>
-                </tbody>
-                <tfoot>
-                    <tr>
-                        <td>Total săptămânal</td>
-                        <td>7 zile / săptămână</td>
-                        <td>5 zile / săptămână</td>
-                        <td>Suport clienți activ zilnic</td>
-                    </tr>
-                </tfoot>
-            </table>
-        </section> 
+  <div class="cadru-tabel-rotunjit">
+    <div class="tabel-scroll">
+      <table class="tabel-stilizat">
+        <caption>Programul de funcționare și livrările Librăriei Pagini Vii</caption>
+        <thead>
+          <tr>
+            <th scope="col">Ziua / Perioada</th>
+            <th scope="col">Program librărie</th>
+            <th scope="col">Expediere comenzi</th>
+            <th scope="col">Observații</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Luni – Miercuri</td>
+            <td>09:00 – 20:00</td>
+            <td>Până la ora 16:00</td>
+            <td>Livrare standard în 24–48h</td>
+          </tr>
+          <tr>
+            <td>Joi – Vineri</td>
+            <td>09:00 – 21:00</td>
+            <td>Până la ora 17:00</td>
+            <td>Ridicare personală fără programare</td>
+          </tr>
+          <tr>
+            <td rowspan="2">Sâmbătă – Duminică</td>
+            <td>10:00 – 18:00</td>
+            <td>Fără expediere curier</td>
+            <td>Club de lectură și lansări (Sâmbătă)</td>
+          </tr>
+          <tr>
+            <td>10:00 – 16:00</td>
+            <td>Fără expediere curier</td>
+            <td>Comenzile online intră Luni dimineață</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td>Total săptămânal</td>
+            <td>7 zile / săptămână</td>
+            <td>5 zile / săptămână</td>
+            <td>Suport clienți activ zilnic</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+</section>
         <!-- Sectiunea 5 (pentru Task 12: Evenimente + Anunturi) -->
         <section id="evenimente">
              
@@ -333,13 +337,15 @@
             <h2>Recomandări și recenzii video</h2>
             <p>Urmărește prezentările video despre lectură, istoria cărților și recomandările <b>Librăriei Pagini Vii</b>:</p>
 
-             <div>
-                <a href="https://www.youtube.com/embed/M7lc1UVf-VE" target="ifr-video">Prezentare YouTube Developers</a>
-                <a href="https://www.youtube.com/embed/aqz-KE-bpKQ" target="ifr-video">Animație Big Buck Bunny</a>
-                <a href="https://www.youtube.com/embed/YE7VzlLtp-4" target="ifr-video">Scurtmetraj Big Buck Bunny</a>
-            </div>
+            <div class="container-iframe">
+                <div class="taburi-iframe">
+                    <a href="https://www.youtube.com/embed/M7lc1UVf-VE" target="ifr-video">Prezentare YouTube Developers</a>
+                    <a href="https://www.youtube.com/embed/aqz-KE-bpKQ" target="ifr-video">Animație Big Buck Bunny</a>
+                    <a href="https://www.youtube.com/embed/YE7VzlLtp-4" target="ifr-video">Scurtmetraj Big Buck Bunny</a>
+                </div>
 
-            <iframe name="ifr-video" width="560" height="315" src="https://www.youtube.com/embed/M7lc1UVf-VE" title="Prezentări și recenzii video - Librăria Pagini Vii" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <iframe name="ifr-video" width="560" height="315" src="https://www.youtube.com/embed/M7lc1UVf-VE" title="Prezentări și recenzii video - Librăria Pagini Vii" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
         </section>
         <!-- Sectiunea 7 (Task 16: Zone interactive details si summary - Intrebari frecvente) -->
         <section id="faq">
@@ -367,6 +373,9 @@
             </details>
         </section>
     </main>   
+    <a id="link-top" href="#" title="Mergi la începutul paginii">
+      <div id="sageata-top">&#8593;</div>
+    </a>
         <footer id="subsol">
             <address>
                 Telefon: <a href="tel:+40210000123">+40 21 000 0123</a><br>

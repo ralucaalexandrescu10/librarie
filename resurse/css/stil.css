@@ -36,6 +36,8 @@ footer,
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
   padding: var(--padding-zona);
   min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 header,
@@ -47,7 +49,7 @@ footer {
 .grid-main {
   display: grid;
   gap: var(--gap-grid);
-  grid-template-columns: 1fr 2fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
   grid-template-areas:
     "zona1 zona1 zona1"
     "zona3 zona2 zona4"
@@ -92,21 +94,57 @@ footer {
   font-size: 1.25rem;
 }
 
-.tabel-scroll {
+.grid-main ul,
+.grid-main li,
+.grid-main meter,
+.grid-main progress {
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: break-word;
+}
+
+/* Container tabel cu scroll orizontal la nevoie */
+.tabel-scroll,
+.scroll-container {
+  display: block;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
+  box-sizing: border-box;
 }
 
-.tabel-scroll table {
+/* Stilizare tabel + valori alternate */
+table {
   width: 100%;
+  max-width: 100%;
   border-collapse: collapse;
+  font-size: 0.9rem;
 }
 
-.tabel-scroll th,
-.tabel-scroll td {
+th,
+td {
+  padding: 0.5rem 0.65rem;
   border: 1px solid var(--culoare-border);
-  padding: 0.5rem;
   text-align: left;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+tbody tr:nth-child(odd) {
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+tbody tr:nth-child(even) {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+tbody td:nth-child(even) {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.18);
 }
 
 /* Elemente media cu latime in procente, min-width si max-width */
@@ -119,6 +157,36 @@ iframe {
   max-width: var(--media-max);
   height: auto;
   border-radius: 8px;
+}
+
+/* Containerul de tab-uri / link-uri catre iframe */
+.taburi-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.taburi-container a {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid var(--culoare-border);
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.taburi-container a:hover,
+.taburi-container a:focus {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+/* Dreptunghiul iframe */
+.cadru-taburi {
+  width: 100%;
+  max-width: 100%;
+  min-height: 260px;
+  border: 2px solid #ffffff;
+  background-color: #ffffff;
+  box-sizing: border-box;
 }
 
 a,
@@ -144,7 +212,7 @@ a:hover {
   }
 
   .grid-main {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-areas:
       "zona1 zona1"
       "zona2 zona8"
@@ -168,7 +236,7 @@ a:hover {
   }
 
   .grid-main {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "zona1"
       "zona2"
@@ -186,8 +254,176 @@ a:hover {
     animation: none !important;
   }
 }
+
 .playwrite-au-sa-guides-regular {
   font-family: "Playwrite AU SA Guides", cursive;
   font-weight: 400;
   font-style: normal;
+}
+
+/* Stilizare taburi si container iframe */
+.container-iframe {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.taburi-iframe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.taburi-iframe a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 180px;
+  height: 44px;
+  padding: 6px 10px;
+  background-color: var(--culoare-secundara-1);
+  border: 2px solid var(--culoare-border);
+  border-radius: 8px;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+.taburi-iframe a:hover,
+.taburi-iframe a:focus {
+  background-color: var(--culoare-highlight);
+}
+
+/* Buton Link top fix, semi-transparent, cu gradient si rotatie la hover */
+#link-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 999;
+  display: block;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 2px dashed var(--culoare-text-deschis);
+  background: linear-gradient(
+    135deg,
+    var(--culoare-border) 0%,
+    var(--culoare-secundara-2) 50%,
+    var(--culoare-border) 100%
+  );
+  color: var(--culoare-text-deschis);
+  text-decoration: none;
+  opacity: 0.65;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: transform 0.45s ease, opacity 0.45s ease, background 0.45s ease;
+  box-sizing: border-box;
+}
+
+#link-top #sageata-top {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.45rem;
+  font-weight: bold;
+  line-height: 1;
+  transition: transform 0.45s ease;
+}
+
+#link-top:hover,
+#link-top:focus-visible {
+  opacity: 1;
+  transform: rotate(360deg);
+}
+
+/* Contra-rotatie pe sageata ca sa ramana nemiscata/dreapta in timp ce cercul se roteste */
+#link-top:hover #sageata-top,
+#link-top:focus-visible #sageata-top {
+  transform: rotate(-360deg);
+}
+
+@media (max-width: 680px) {
+  #link-top {
+    right: 14px;
+    bottom: 14px;
+    width: 48px;
+    height: 48px;
+  }
+}
+
+/* Cerinta stilizare-tabel */
+.cadru-tabel-rotunjit {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid var(--culoare-border);
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.cadru-tabel-rotunjit .tabel-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  box-sizing: border-box;
+}
+
+.tabel-stilizat {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 520px;
+}
+
+.tabel-stilizat caption {
+  caption-side: bottom;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--culoare-text-deschis);
+  background-color: var(--culoare-secundara-1);
+}
+
+.tabel-stilizat th,
+.tabel-stilizat td {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--culoare-border);
+  text-align: left;
+  transition: background-color 0.3s ease;
+}
+
+.tabel-stilizat thead th {
+  background-color: var(--culoare-secundara-1);
+}
+
+/* Coloane impare si pare alternate (in tbody si tfoot) */
+.tabel-stilizat tbody td:nth-child(odd),
+.tabel-stilizat tfoot td:nth-child(odd) {
+  background-color: var(--culoare-principala);
+}
+
+.tabel-stilizat tbody td:nth-child(even),
+.tabel-stilizat tfoot td:nth-child(even) {
+  background-color: var(--culoare-secundara-2);
+}
+
+/* Tranzitie pe intregul rand la hover */
+.tabel-stilizat tbody tr {
+  transition: background-color 0.35s ease;
+}
+
+.tabel-stilizat tbody tr:hover td {
+  background-color: var(--culoare-highlight);
+}
+
+/* Culoare diferita pe celula aflata direct sub cursor */
+.tabel-stilizat tbody tr:hover td:hover {
+  background-color: var(--culoare-border);
+}
+
+@media (max-width: 680px) {
+  .tabel-stilizat {
+    min-width: 460px;
+  }
 }
