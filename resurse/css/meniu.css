@@ -1,0 +1,198 @@
+body {
+  --meniu-bg: var(--culoare-principala, #8C764E);
+  --meniu-submeniu-bg: var(--culoare-secundara-1, #8C6E4F);
+  --meniu-hover-bg: var(--culoare-highlight, #8C864F);
+  --meniu-sub-hover-bg: var(--culoare-border, #8C634F);
+  --meniu-text: var(--culoare-text-deschis, #FFFDF9);
+  --meniu-border: var(--culoare-border, #8C634F);
+  --meniu-gradient: linear-gradient(90deg, #000000 0%, #ffffff 50%, #000000 100%);
+}
+
+.meniu-principal .item-meniu .submeniu a, .meniu-principal .item-meniu .link-meniu {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--meniu-text);
+  text-decoration: none;
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.meniu-principal .item-meniu:nth-child(1) .submeniu {
+  transition-delay: 0s;
+}
+
+.meniu-principal .item-meniu:nth-child(2) .submeniu {
+  transition-delay: 0.03s;
+}
+
+.meniu-principal .item-meniu:nth-child(3) .submeniu {
+  transition-delay: 0.06s;
+}
+
+.meniu-principal .item-meniu:nth-child(4) .submeniu {
+  transition-delay: 0.09s;
+}
+
+.meniu-principal .item-meniu:nth-child(5) .submeniu {
+  transition-delay: 0.12s;
+}
+
+.meniu-principal .item-meniu:nth-child(6) .submeniu {
+  transition-delay: 0.15s;
+}
+
+.meniu-principal {
+  position: relative;
+  background-color: var(--meniu-bg);
+  border: 2px solid var(--meniu-border);
+  border-radius: 12px;
+  padding: 0.4rem 0.6rem;
+}
+.meniu-principal .toggle-meniu,
+.meniu-principal .buton-burger {
+  display: none;
+}
+.meniu-principal .lista-meniu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.meniu-principal .item-meniu {
+  position: relative;
+}
+.meniu-principal .item-meniu .link-meniu {
+  position: relative;
+  overflow: hidden;
+}
+.meniu-principal .item-meniu .link-meniu::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--meniu-gradient);
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.meniu-principal .item-meniu .link-meniu:hover::after, .meniu-principal .item-meniu .link-meniu:focus-visible::after {
+  opacity: 1;
+  transform: translateY(0);
+}
+.meniu-principal .item-meniu .submeniu {
+  list-style: none;
+  margin: 0;
+  padding: 0.4rem;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 190px;
+  z-index: 50;
+  background-color: var(--meniu-submeniu-bg);
+  border: 2px solid var(--meniu-border);
+  border-radius: 8px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+  transform-origin: center center;
+  transform: scale(0);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.meniu-principal .item-meniu .submeniu a {
+  padding: 0.5rem 0.75rem;
+}
+.meniu-principal .item-meniu .submeniu a:hover, .meniu-principal .item-meniu .submeniu a:focus-visible {
+  background-color: var(--meniu-sub-hover-bg);
+}
+.meniu-principal .item-meniu.has-submeniu:hover .submeniu, .meniu-principal .item-meniu.has-submeniu:focus-within .submeniu {
+  transform: scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (max-width: 1024px) {
+  .meniu-principal .item-meniu .link-meniu {
+    font-size: 0.85rem;
+    padding: 0.65rem 0.8rem;
+  }
+  .meniu-principal .item-meniu .link-meniu .text-meniu {
+    display: none;
+  }
+  .meniu-principal .item-meniu .submeniu {
+    font-size: 0.85rem;
+  }
+  .meniu-principal .item-meniu .submeniu a .text-meniu {
+    display: inline;
+  }
+}
+@media (max-width: 680px) {
+  .meniu-principal {
+    padding: 0.5rem;
+  }
+  .meniu-principal .buton-burger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+    background-color: var(--meniu-submeniu-bg);
+    color: var(--meniu-text);
+    border: 1px solid var(--meniu-border);
+    cursor: pointer;
+    font-size: 1.2rem;
+  }
+  .meniu-principal .lista-meniu {
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+    margin-top: 0.5rem;
+  }
+  .meniu-principal #toggle-meniu-variante:checked ~ .lista-meniu {
+    display: flex;
+  }
+  .meniu-principal .item-meniu .link-meniu {
+    font-size: 0.95rem;
+    justify-content: flex-start;
+  }
+  .meniu-principal .item-meniu .link-meniu .text-meniu {
+    display: inline;
+  }
+  .meniu-principal .item-meniu .link-meniu::after {
+    display: none;
+  }
+  .meniu-principal .item-meniu .link-meniu:hover, .meniu-principal .item-meniu .link-meniu:focus-visible {
+    background-color: var(--meniu-hover-bg);
+  }
+  .meniu-principal .item-meniu:first-child .link-meniu .icon-meniu::before {
+    content: "\f015";
+  }
+  .meniu-principal .item-meniu .submeniu {
+    position: static;
+    transform: none;
+    pointer-events: auto;
+    border: none;
+    border-left: 2px solid var(--meniu-border);
+    border-radius: 0;
+    box-shadow: none;
+    padding-left: 0.8rem;
+    clip-path: circle(0% at 0% 0%);
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: clip-path 0.45s ease, opacity 0.3s ease, max-height 0.45s ease;
+  }
+  .meniu-principal .item-meniu.has-submeniu:hover .submeniu, .meniu-principal .item-meniu.has-submeniu:focus-within .submeniu {
+    clip-path: circle(160% at 0% 0%);
+    opacity: 1;
+    max-height: 400px;
+  }
+}/*# sourceMappingURL=meniu.css.map */

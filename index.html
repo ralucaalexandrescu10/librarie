@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playwrite+AU+SA+Guides&display=swap" rel="stylesheet">
-
+<link rel="stylesheet" href="resurse/css/meniu.css">
     <!-- Task 4: Favicon in resurse/ico si culoarea tile-ului -->
     <link rel="icon" type="image/png" href="./resurse/ico/favicon-96x96.png" sizes="96x96">
     <link rel="icon" type="image/svg+xml" href="./resurse/ico/favicon.svg">
@@ -72,6 +72,51 @@
                 <li><a href="#subsol">Contact</a></li>
             </ul>
         </nav>
+        <nav class="meniu-principal" aria-label="Meniu principal">
+  <input type="checkbox" id="toggle-meniu-variante" class="toggle-meniu" aria-hidden="true">
+  <label for="toggle-meniu-variante" class="buton-burger" aria-label="Deschide meniul">
+    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+  </label>
+
+  <ul class="lista-meniu">
+    <li class="item-meniu">
+      <a href="index.html" class="link-meniu">
+        <i class="fa-solid fa-house icon-meniu" aria-hidden="true"></i>
+        <span class="text-meniu">Acasă</span>
+      </a>
+    </li>
+
+    <li class="item-meniu has-submeniu">
+      <a href="librarie.html" class="link-meniu">
+        <i class="fa-solid fa-book-open icon-meniu" aria-hidden="true"></i>
+        <span class="text-meniu">Librărie</span>
+      </a>
+      <ul class="submeniu">
+        <li><a href="librarie.html#produse">Produse</a></li>
+        <li><a href="librarie.html#orar">Orar și livrări</a></li>
+        <li><a href="librarie.html#contact">Contact</a></li>
+      </ul>
+    </li>
+
+    <li class="item-meniu has-submeniu">
+      <a href="galerii.html" class="link-meniu">
+        <i class="fa-solid fa-images icon-meniu" aria-hidden="true"></i>
+        <span class="text-meniu">Galerii</span>
+      </a>
+      <ul class="submeniu">
+        <li><a href="galerie-statica.html">Galerie statică</a></li>
+        <li><a href="galerie-dinamica.html">Galerie dinamică</a></li>
+      </ul>
+    </li>
+
+    <li class="item-meniu">
+      <a href="despre.html" class="link-meniu">
+        <i class="fa-solid fa-circle-info icon-meniu" aria-hidden="true"></i>
+        <span class="text-meniu">Despre</span>
+      </a>
+    </li>
+  </ul>
+</nav>
     </header>
 
     <main class="grid-main">
