@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playwrite+AU+SA+Guides&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="resurse/css/meniu.css">
+<link rel="stylesheet" href="resurse/css/printare.css" media="print">
     <!-- Task 4: Favicon in resurse/ico si culoarea tile-ului -->
     <link rel="icon" type="image/png" href="./resurse/ico/favicon-96x96.png" sizes="96x96">
     <link rel="icon" type="image/svg+xml" href="./resurse/ico/favicon.svg">
@@ -23,6 +24,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     </head>
     <body>
+        <div class="watermark-print" aria-hidden="true">Alexandrescu<br>Andreea Raluca</div>
         <header>
             <!-- Icon static -->
 <p><i class="fa-solid fa-book"></i> Lectură plăcută</p>
@@ -34,8 +36,6 @@
             <h1>Librăria Pagini Vii</h1>
             <p>Librărie online cu cărți, lectură și evenimente literare</p>
         </hgroup>
-
-<!-- Task 8: Sistem de navigare in header (nav cu ul/li si submeniu imbricat pentru Acasa) -->
         <nav>
             <ul>
                 <li>
@@ -434,6 +434,7 @@
             </small>
             <!-- Task 13.3: Link in footer catre inceputul paginii -->
             <p><a href="#">Înapoi la începutul paginii</a></p>
+            <p class="banner-print">Acesta este un proiect școlar!</p>
         </footer>
     </body>
 </html>

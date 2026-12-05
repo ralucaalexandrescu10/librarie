@@ -1,0 +1,188 @@
+@media print {
+  /* 7. Margini diferite pentru paginile din stanga (:left) si dreapta (:right) */
+  @page {
+    margin-top: 1.5cm;
+    margin-bottom: 1.5cm;
+    margin-left: 1.5cm;
+    margin-right: 1.5cm;
+  }
+
+  @page :left {
+    margin-left: 2cm;
+    margin-right: 1cm;
+  }
+
+  @page :right {
+    margin-left: 1cm;
+    margin-right: 2cm;
+  }
+
+  /* Baza pentru pozitionarea bannerului pe prima pagina */
+  body {
+    position: relative;
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0;
+  }
+
+  /* 3. Grid-ul paginii devine block ca sa nu se sectioneze celulele */
+  main,
+  .grid-main,
+  .grid-container,
+  .container-grid {
+    display: block !important;
+    grid-template-columns: none !important;
+  }
+
+  /* 2. Ascundem imagini, video, iframe, media, descrieri si linkul spre inceput */
+  img,
+  picture,
+  video,
+  audio,
+  iframe,
+  embed,
+  object,
+  svg,
+  figure,
+  figcaption,
+  #link-top,
+  .link-top,
+  .buton-burger,
+  .toggle-meniu,
+  .icon-meniu {
+    display: none !important;
+  }
+
+  /* 4. Linkurile apar ca text normal, fara culoare speciala sau subliniere */
+  a,
+  a:link,
+  a:visited,
+  a:hover,
+  a:active {
+    color: #000000 !important;
+    text-decoration: none !important;
+  }
+
+  /* 5. H1 centrat pe orizontala pe prima pagina */
+  h1 {
+    text-align: center !important;
+    margin-left: auto;
+    margin-right: auto;
+    padding-top: 1.2rem;
+  }
+
+  /* 5. Meniul sub forma de lista neordonata, elementele unele sub altele, suboptiuni in subliste */
+  nav,
+  .meniu-principal,
+  nav ul,
+  .meniu-principal ul {
+    display: block !important;
+    position: static !important;
+    transform: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    clip-path: none !important;
+    max-height: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    border: none !important;
+  }
+
+  nav ul,
+  .meniu-principal ul {
+    list-style-type: disc !important;
+    list-style-position: outside !important;
+    padding-left: 1.5rem !important;
+    margin: 0.15rem 0 !important;
+  }
+
+  nav ul ul,
+  .meniu-principal ul ul {
+    list-style-type: circle !important;
+    padding-left: 1.5rem !important;
+  }
+
+  nav li,
+  .meniu-principal li {
+    display: list-item !important;
+    position: static !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0.05rem 0 !important;
+    margin: 0 !important;
+    line-height: 1.15 !important;
+  }
+
+  nav a,
+  .meniu-principal a,
+  .meniu-principal .link-meniu,
+  .meniu-principal .text-meniu {
+    display: inline !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: auto !important;
+    height: auto !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+  }
+
+  .meniu-principal .link-meniu::after {
+    display: none !important;
+  }
+
+  /* Page break dupa meniu (si implicit dupa header) */
+  header {
+    break-after: page;
+    page-break-after: always;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Page break inaintea footer-ului */
+  footer,
+  #subsol {
+    break-before: page;
+    page-break-before: always;
+    position: static !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  /* 1. Bannerul in dreapta-sus a primei pagini, border negru dublu, latime 50% din continut */
+  .banner-print {
+    display: block !important;
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;
+    box-sizing: border-box;
+    border: 4px double #000000;
+    padding: 0.4rem 0.6rem;
+    margin: 0;
+    background: #ffffff;
+    color: #000000;
+    text-align: center;
+    z-index: 9999;
+  }
+
+  /* 6. Watermark pe fiecare pagina: 60% latime, 10% inaltime, centrat, negru cu rgba(..., 0.3) */
+  .watermark-print {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60%;
+    height: 10%;
+    color: rgba(0, 0, 0, 0.3);
+    pointer-events: none;
+    z-index: 9998;
+    line-height: 1.2;
+  }
+} 

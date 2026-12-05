@@ -427,3 +427,6 @@ a:hover {
     min-width: 460px;
   }
 }
+.watermark-print {
+  display: none;
+}
