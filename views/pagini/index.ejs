@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <%- include('../fragmente/head') %>
+</head>
+<body>
+    <%- include('../fragmente/header') %>
+
+    <main class="grid-main">
+        <section id="zona1" class="zona1 f-pattern">
+            <h1>Librăria Pagini Vii</h1>
+            <p>Fiecare pagină deschide o nouă lume a lecturii — cărți alese cu grijă, recomandări și întâlniri culturale.</p>
+            <p><a href="#zona8">Descoperă recomandările librăriei</a></p>
+        </section>
+
+        <section id="zona2" class="zona2">
+            <h2>Program și categorii</h2>
+            <div class="tabel-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Secțiune</th>
+                            <th>Disponibilitate</th>
+                            <th>Notă</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Beletristică</td>
+                            <td>Zilnic</td>
+                            <td>Selecție nouă</td>
+                        </tr>
+                        <tr>
+                            <td>Știință și istorie</td>
+                            <td>Zilnic</td>
+                            <td>Ediții revizuite</td>
+                        </tr>
+                        <tr>
+                            <td>Evenimente</td>
+                            <td>Vineri – Duminică</td>
+                            <td>Locuri limitate</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <aside id="zona3" class="zona3">
+            <h2>Calendar evenimente</h2>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam.</p>
+        </aside>
+
+        <aside id="zona4" class="zona4">
+            <h2>Anunțuri</h2>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed nisi. Nulla quis sem at nibh elementum imperdiet.</p>
+        </aside>
+
+        <aside id="zona5" class="zona5">
+            <h2>Utilizatori online</h2>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis sagittis ipsum. Praesent mauris.</p>
+        </aside>
+
+        <aside id="zona6" class="zona6">
+            <h2>Date utilizator și statistici</h2>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce nec tellus sed augue semper porta.</p>
+        </aside>
+
+        <aside id="zona7" class="zona7">
+            <h2>Date site și server</h2>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris massa. Vestibulum lacinia arcu eget nulla.</p>
+        </aside>
+
+        <section id="zona8" class="zona8">
+            <h2>Povești și recomandări din librărie</h2>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Class aptent taciti sociosqu ad litora torquent per conubia nostra.</p>
+        </section>
+
+        <!-- Task 6: Sectiuni principale (h2) si subsectiuni imbricate (h3) -->
+        <!-- Sectiunea 1 (Task 6: 2 subsectiuni + Task 9: taguri de grupare p, blockquote, dl) -->
+        <section id="welcome">
+            <h2>Bine ați venit la Librăria Pagini Vii</h2>
+            <p>Bine ați venit în <b>librăria online</b> unde fiecare pagină deschide o nouă lume a <b>lecturii</b>. La <b>Librăria Pagini Vii</b> poți să <b>cumperi cărți</b> tipărite de la cele mai apreciate <b>edituri</b>, cu <b>livrare cărți</b> rapidă oriunde în țară.</p>
+            <!-- Task 11: Imagine responsive cu picture, figure, figcaption si atributul title -->
+            <figure>
+                <picture>
+                    <source srcset="/resurse/imagini/librarie-mica.jpg" media="(max-width: 700px)">
+                    <source srcset="/resurse/imagini/librarie-medie.jpg" media="(max-width: 1100px)">
+                    <img src="/resurse/imagini/librarie-mare.jpg" alt="Rafturi cu cărți în Librăria Pagini Vii" title="Colecția de cărți și spațiul de lectură al Librăriei Pagini Vii">
+                </picture>
+                <figcaption>Atmosfera de lectură și selecția de volume din Librăria Pagini Vii.</figcaption>
+            </figure>
+            <!-- Task 9: Tagul de grupare blockquote pentru un citat lung despre lectura -->
+            <blockquote>
+                <p>„O cameră fără cărți este ca un trup fără suflet. Lectura ne oferă libertatea de a călători în timp și spațiu fără să părăsim fotoliul preferat.”</p>
+            </blockquote>
+
+            <section>
+                <h3>Despre colecția noastră de cărți</h3>
+                <p>Selectăm atent volume de <b>beletristică</b>, <b>știință</b> și <b>istorie</b>, alături de <b>oferte cărți</b> și pachete tematice.</p>
+
+                <!-- Task 9: Tagul de grupare dl (lista de definitii cu dt si dd) -->
+                <dl>
+                    <dt>Ediție broșată (Paperback)</dt>
+                    <dd>Volum cu copertă flexibilă, ușor și practic pentru lectura zilnică.</dd>
+
+                    <dt>Ediție cartonată (Hardcover)</dt>
+                    <dd>Volum cu copertă rigidă și cusătură rezistentă, ideal pentru colecționari și cadouri.</dd>
+
+                    <dt>Ediție de colecție</dt>
+                    <dd>Tipărită pe hârtie specială, cu ilustrații și prefață critică semnată de specialiști.</dd>
+                </dl>
+            </section>
+
+            <section>
+                <h3>Livrare și recomandări personalizate</h3>
+                <p>Oferim <b>livrare cărți</b> prin curier în 24–48 de ore și <b>reduceri librărie</b> în fiecare weekend.</p>
+            </section>
+        </section>
+
+        <!-- Sectiunea 2 (Task 6: 2 subsectiuni + Task 12: 4 taguri inline la alegere) -->
+        <section id="promotii">
+            <h2>Promoții și oferte speciale</h2>
+            <p>Profită de <strong>reduceri librărie</strong> valabile doar în acest weekend, conform regulii: <q>O carte bună la preț redus este cel mai bun cadou</q>.</p>
+
+            <section>
+                <h3>Reduceri de weekend la beletristică</h3>
+                <p>Pachetul de <b>beletristică</b> și <b>literatură clasică</b> are acum prețul redus de la <s>85 lei</s> la <ins>59 lei</ins>, cu <b>livrare cărți</b> inclusă.</p>
+            </section>
+
+            <section>
+                <h3>Pachete tematice de lectură</h3>
+                <p>Cumpără pachete de câte trei <b>cărți</b> din colecțiile de <b>știință</b> sau <b>istorie</b> la preț avantajos.</p>
+            </section>
+        </section>
+
+        <!-- Sectiunea 3 (cu 3 subsectiuni) -->
+        <section id="produse">
+            <h2>Categorii de cărți</h2>
+            <p>Explorează oferta completă din librăria noastră online.</p>
+
+            <section>
+                <h3>Beletristică și literatură clasică</h3>
+                <p>Romane premiate, poezie, teatru și literatură universală.</p>
+            </section>
+
+            <section>
+                <h3>Știință și tehnologie</h3>
+                <p>Cărți de popularizare a științei, informatică, matematică și fizică.</p>
+            </section>
+
+            <section>
+                <h3>Istorie și filosofie</h3>
+                <p>Lucrări de istorie universală, istoria României și eseuri filosofice.</p>
+            </section>
+
+            <!-- Task 13 (subpunctele 1, 2, 4, 5): Link extern tab nou, link cu #id si wbr, link cu imagine si link download -->
+            <p>
+                Pentru recomandări literare internaționale și recenzii, vizitează portalul
+                <a href="https://www.goodreads.com/" target="_blank">Goodreads (comunitate internațională de lectură)</a>.
+            </p>
+
+            <p>
+                Consultă regulamentul oficial privind drepturile de autor și ISBN-ul cărților la adresa:
+                <a href="https://ro.wikipedia.org/wiki/International_Standard_Book_Number#Structura_unui_cod_ISBN" target="_blank">
+                    https://ro.wikipedia.org/<wbr>wiki/<wbr>International_Standard_Book_Number<wbr>#Structura_unui_cod_ISBN
+                </a>.
+            </p>
+
+            <p>
+                Click pe imaginea de mai jos pentru a deschide fotografia librăriei la rezoluție mare în fereastra curentă:
+                <br>
+                <a href="/resurse/imagini/librarie-mare.jpg">
+                    <img src="/resurse/imagini/librarie-mica.jpg" alt="Previzualizare Librăria Pagini Vii" title="Click pentru a mări imaginea librăriei">
+                </a>
+            </p>
+
+            <p>
+                <a href="/resurse/imagini/librarie-mare.jpg" download="brosura_libraria_pagini_vii.jpg">
+                    Descarcă imaginea de prezentare a Librăriei Pagini Vii
+                </a>
+            </p>
+        </section>
+
+        <!-- Sectiunea 4 (pentru Task 11: Tabel orar) -->
+        <section id="orar">
+            <h2>Orar și livrări</h2>
+            <p>Programul librăriei fizice și al procesării comenzilor online pentru <b>Librăria Pagini Vii</b>:</p>
+
+            <div class="cadru-tabel-rotunjit">
+                <div class="tabel-scroll">
+                    <table class="tabel-stilizat">
+                        <caption>Programul de funcționare și livrările Librăriei Pagini Vii</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Ziua / Perioada</th>
+                                <th scope="col">Program librărie</th>
+                                <th scope="col">Expediere comenzi</th>
+                                <th scope="col">Observații</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Luni – Miercuri</td>
+                                <td>09:00 – 20:00</td>
+                                <td>Până la ora 16:00</td>
+                                <td>Livrare standard în 24–48h</td>
+                            </tr>
+                            <tr>
+                                <td>Joi – Vineri</td>
+                                <td>09:00 – 21:00</td>
+                                <td>Până la ora 17:00</td>
+                                <td>Ridicare personală fără programare</td>
+                            </tr>
+                            <tr>
+                                <td rowspan="2">Sâmbătă – Duminică</td>
+                                <td>10:00 – 18:00</td>
+                                <td>Fără expediere curier</td>
+                                <td>Club de lectură și lansări (Sâmbătă)</td>
+                            </tr>
+                            <tr>
+                                <td>10:00 – 16:00</td>
+                                <td>Fără expediere curier</td>
+                                <td>Comenzile online intră Luni dimineață</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td>Total săptămânal</td>
+                                <td>7 zile / săptămână</td>
+                                <td>5 zile / săptămână</td>
+                                <td>Suport clienți activ zilnic</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sectiunea 5 (pentru Task 12: Evenimente + Anunturi) -->
+        <section id="evenimente">
+            <h2>Evenimente și anunțuri culturale</h2>
+            <p>Te așteptăm la următoarele <b>lansări de carte</b> și întâlniri ale <b>clubului de lectură</b> organizate la <b>Librăria Pagini Vii</b>:</p>
+            <ul>
+                <li>
+                    <time datetime="2026-12-12T18:00">12 decembrie 2026, ora 18:00</time> — <b>Seară de lansare de carte: Literatură română contemporană</b> - prezentare de volum, sesiune de întrebări cu autorul și autografe pentru cititori.
+                </li>
+                <li>
+                    <time datetime="2026-12-19T11:30">19 decembrie 2026, ora 11:30</time> — <b>Atelier de lectură și povești ilustrate pentru copii</b> - lectură interactivă și recomandări de cărți pentru cei mici.
+                </li>
+                <li>
+                    <time datetime="2027-01-16T17:00">16 ianuarie 2027, ora 17:00</time> — <b>Întâlnirea lunară a clubului de lectură</b> - dezbatere deschisă despre romanele clasice și moderne preferate ale comunității noastre.
+                </li>
+            </ul>
+            <div>
+                <p>
+                    Ocupare „Seară de lansare de carte” (8 / 40 locuri):
+                    <meter min="0" max="40" low="12" high="32" optimum="35" value="8">8 din 40 locuri</meter>
+                </p>
+                <p>
+                    Ocupare „Întâlnirea lunară a clubului de lectură” (36 / 40 locuri):
+                    <meter min="0" max="40" low="12" high="32" optimum="35" value="36">36 din 40 locuri</meter>
+                </p>
+            </div>
+        </section>
+
+        <!-- Sectiunea 6 (Task 14: iframe YouTube cu 3 linkuri care se deschid in iframe) -->
+        <section id="recenzii-video">
+            <h2>Recomandări și recenzii video</h2>
+            <p>Urmărește prezentările video despre lectură, istoria cărților și recomandările <b>Librăriei Pagini Vii</b>:</p>
+
+            <div class="container-iframe">
+                <div class="taburi-iframe">
+                    <a href="https://www.youtube.com/embed/M7lc1UVf-VE" target="ifr-video">Prezentare YouTube Developers</a>
+                    <a href="https://www.youtube.com/embed/aqz-KE-bpKQ" target="ifr-video">Animație Big Buck Bunny</a>
+                    <a href="https://www.youtube.com/embed/YE7VzlLtp-4" target="ifr-video">Scurtmetraj Big Buck Bunny</a>
+                </div>
+
+                <iframe name="ifr-video" width="560" height="315" src="https://www.youtube.com/embed/M7lc1UVf-VE" title="Prezentări și recenzii video - Librăria Pagini Vii" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+        </section>
+
+        <!-- Sectiunea 7 (Task 16: Zone interactive details si summary - Intrebari frecvente) -->
+        <section id="faq">
+            <h2>Întrebări frecvente</h2>
+            <p>Află rapid răspunsurile la cele mai comune întrebări despre comenzile și serviciile <b>Librăriei Pagini Vii</b>:</p>
+
+            <details>
+                <summary>Cum pot ridica personal o comandă din librărie?</summary>
+                <p>După confirmarea comenzii, poți veni în timpul programului de funcționare și ridica pachetul la casa de marcat, fără taxe suplimentare.</p>
+            </details>
+
+            <details>
+                <summary>În cât timp se expediază cărțile aflate pe stoc?</summary>
+                <p>Comenzile plasate în zilele lucrătoare înainte de ora limită pleacă în aceeași zi, iar livrarea durează de regulă 24–48 de ore.</p>
+            </details>
+
+            <details>
+                <summary>Pot returna o carte dacă a ajuns deteriorată sau am comandat greșit?</summary>
+                <p>Da, ai la dispoziție 14 zile calendaristice de la primirea coletului pentru retur sau schimb, cu condiția ca volumul să fie în stare bună.</p>
+            </details>
+
+            <details>
+                <summary>Cum mă pot înscrie la clubul de lectură și la evenimente?</summary>
+                <p>Participarea este deschisă cititorilor; poți consulta datele din secțiunea de evenimente și anunța prezența direct la librărie sau prin e-mail.</p>
+            </details>
+        </section>
+    </main>
+
+    <a id="link-top" href="#" title="Mergi la începutul paginii">
+        <div id="sageata-top">&#8593;</div>
+    </a>
+
+    <%- include('../fragmente/footer') %>
+</body>
+</html>

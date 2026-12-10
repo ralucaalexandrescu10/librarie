@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <%- include('../fragmente/head') %>
+    <title><%= titlu %> — Librăria Pagini Vii</title>
+</head>
+<body>
+    <%- include('../fragmente/header') %>
+
+    <main class="container-eroare">
+        <section id="eroare">
+            <h2><%= titlu %></h2>
+            <p><%= text %></p>
+            <% if (imagine) { %>
+                <figure>
+                    <img src="<%= imagine %>" alt="<%= titlu %>">
+                </figure>
+            <% } %>
+            <p><a href="/">Înapoi la pagina principală</a></p>
+        </section>
+    </main>
+
+    <%- include('../fragmente/footer') %>
+</body>
+</html>

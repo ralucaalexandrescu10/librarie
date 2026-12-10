@@ -1,0 +1,31 @@
+{
+  "cale_baza": "/resurse/imagini/erori",
+  "eroare_default": {
+    "titlu": "Eroare neașteptată",
+    "text": "A apărut o problemă la procesarea cererii tale în Librăria Pagini Vii.",
+    "imagine": "default.jpg"
+  },
+  "info_erori": [
+    {
+      "identificator": 404,
+      "status": true,
+      "titlu": "Pagina nu a fost găsită (404)",
+      "text": "Resursa sau pagina solicitată nu există pe serverul Librăriei Pagini Vii.",
+      "imagine": "404.jpg"
+    },
+    {
+      "identificator": 403,
+      "status": true,
+      "titlu": "Acces interzis (403)",
+      "text": "Nu ai permisiunea de a accesa direct acest folder sau această resursă.",
+      "imagine": "403.jpg"
+    },
+    {
+      "identificator": 400,
+      "status": true,
+      "titlu": "Cerere invalidă (400)",
+      "text": "Cererea trimisă către server nu este validă sau nu poate fi procesată.",
+      "imagine": "400.jpg"
+    }
+  ]
+}
