@@ -1,4 +1,4 @@
- html {
+html {
   font-size: 16px;
   transition: font-size 0.3s ease;
 }
@@ -18,6 +18,11 @@ body {
   --culoare-simbol-extern: #fffdf9;
   --culoare-simbol-extern-hover: #2b1d12;
   --culoare-pata-link: rgba(140, 99, 79, 0.55);
+
+  /* Variabile pentru cerinta efect-css-stilizare-hr */
+  --culoare-hr-1: var(--culoare-border);
+  --culoare-hr-2: var(--culoare-highlight);
+  --culoare-hr-3: var(--culoare-text-deschis);
 
   /* Variabile pentru spatiere si padding */
   --spatiere-laterala: 6%;
@@ -244,6 +249,26 @@ main a:has(img) {
   background-image: none;
 }
 
+/* Cerinta efect-css-stilizare-hr */
+hr.hr-stilizat {
+  border: 0;
+  height: 14px;
+  width: 75%;
+  max-width: 720px;
+  margin: 2rem auto;
+  border-radius: 999px;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--culoare-hr-1) 0px,
+    var(--culoare-hr-1) 12px,
+    var(--culoare-hr-2) 12px,
+    var(--culoare-hr-2) 24px,
+    var(--culoare-hr-3) 24px,
+    var(--culoare-hr-3) 28px
+  );
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+}
+
 /* Cerinta video-vtt */
 #video-vtt {
   display: flex;
@@ -285,104 +310,4 @@ main a:has(img) {
 
   body {
     --spatiere-laterala: 3%;
-    --gap-grid: 0.9rem;
-    --media-min: 160px;
-    --media-max: 450px;
-  }
-
-  #video-prezentare {
-    width: 90%;
-    min-width: 240px;
-    max-width: 680px;
-  }
-
-  .grid-main {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas:
-      "zona1 zona1"
-      "zona2 zona8"
-      "zona3 zona4"
-      "zona5 zona6"
-      "zona7 zona7";
-  }
-}
-
-/* Ecran mic */
-@media (max-width: 680px) {
-  html {
-    font-size: 14px;
-  }
-
-  body {
-    --spatiere-laterala: 1%;
-    --gap-grid: 0.6rem;
-    --media-min: 120px;
-    --media-max: 100%;
-  }
-
-  #video-prezentare {
-    width: 95%;
-    min-width: 200px;
-    max-width: 100%;
-  }
-
-  .grid-main {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      "zona1"
-      "zona2"
-      "zona3"
-      "zona4"
-      "zona5"
-      "zona6"
-      "zona7"
-      "zona8";
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-  }
-}
-
-.playwrite-au-sa-guides-regular {
-  font-family: "Playwrite AU SA Guides", cursive;
-  font-weight: 400;
-  font-style: normal;
-}
-
-/* Stilizare taburi si container iframe */
-.container-iframe {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  max-width: 100%;
-  box-sizing: border-box;
-}
-
-.taburi-iframe {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.taburi-iframe a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  width: 180px;
-  height: 44px;
-  padding: 6px 10px;
-  background-color: var(--culoare-secundara-1);
-  border: 2px solid var(--culoare-border);
-  border-radius: 8px;
-  text-decoration: none;
-  box-sizing: border-box;
-}
-
-.taburi-iframe a:hover,
-.taburi-iframe a:focus {
-  background-color: var(--culoare-highlight);
-}
+    --gap-grid: 0. 
