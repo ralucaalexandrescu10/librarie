@@ -304,6 +304,18 @@
                 <p>Participarea este deschisă cititorilor; poți consulta datele din secțiunea de evenimente și anunța prezența direct la librărie sau prin e-mail.</p>
             </details>
         </section>
+
+        <!-- Cerinta video-vtt -->
+        <section id="video-vtt">
+            <h2>Prezentare video a librăriei</h2>
+            <video id="video-prezentare" controls preload="metadata" poster="/resurse/imagini/librarie-mare.jpg">
+                <source src="/resurse/video/resurse-video-biblioteca.mp4" type="video/mp4">
+                <source src="/resurse/video/resurse-video-biblioteca.webm" type="video/webm">
+                <track src="/resurse/video/subtitrari-ro.vtt" kind="subtitles" srclang="ro" label="Română" default>
+                <track src="/resurse/video/subtitrari-en.vtt" kind="subtitles" srclang="en" label="English">
+                Browserul tău nu suportă redarea videoclipurilor HTML5.
+            </video>
+        </section>
     </main>
 
     <a id="link-top" href="#" title="Mergi la începutul paginii">
@@ -312,4 +324,4 @@
 
     <%- include('../fragmente/footer') %>
 </body>
-</html>
+</html> 
