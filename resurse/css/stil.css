@@ -307,6 +307,10 @@ hr.hr-stilizat {
   html {
     font-size: 15px;
   }
+  .text-coloane {
+    column-count: 1;
+    column-rule: none;
+  }
 
   body {
     --spatiere-laterala: 3%;
@@ -322,4 +326,9 @@ hr.hr-stilizat {
 ::-moz-selection {
   background-color: var(--culoare-highlight);
   color: var(--culoare-text-inchis);
+}
+.text-coloane {
+  column-count: 3;
+  column-gap: 1.5rem;
+  column-rule: 2px solid var(--culoare-border);
 }
