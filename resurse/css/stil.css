@@ -332,3 +332,72 @@ hr.hr-stilizat {
   column-gap: 1.5rem;
   column-rule: 2px solid var(--culoare-border);
 }
+/* Text animat recurent fara scrollbar orizontal */
+.banda-animata {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+  margin-block: 0.75rem;
+}
+
+.text-animat {
+  display: inline-block;
+  white-space: nowrap;
+  will-change: transform;
+  animation: plimbare-text 12s linear infinite;
+}
+
+@keyframes plimbare-text {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+.text-coloane {
+  column-count: 3;
+  column-gap: 2.25rem;
+  column-rule: 2px solid var(--culoare-border);
+}
+
+.text-coloane figure,
+.text-coloane blockquote,
+.text-coloane dl,
+.text-coloane h3 {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.text-coloane figure img {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.duotone {
+  position: relative;
+  display: block;
+  isolation: isolate;
+  background-color: var(--culoare-highlight);
+  overflow: hidden;
+  border-radius: 8px;
+  margin-block: 1rem;
+  break-inside: avoid;
+}
+.duotone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  filter: grayscale(100%) sepia(100%) hue-rotate(-15deg) saturate(160%) contrast(1.1);
+}
+
+.duotone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--culoare-principala);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+ 
