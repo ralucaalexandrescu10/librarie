@@ -291,7 +291,7 @@ hr.hr-stilizat {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
 }
 
-#video-prezentare::cue {
+ #video-prezentare::cue {
   background-color: rgba(255, 255, 255, 0.3);
   color: var(--culoare-text-inchis);
   font-weight: 600;
@@ -310,4 +310,6 @@ hr.hr-stilizat {
 
   body {
     --spatiere-laterala: 3%;
-    --gap-grid: 0. 
+    --gap-grid: 0;
+  }
+}
