@@ -313,3 +313,13 @@ hr.hr-stilizat {
     --gap-grid: 0;
   }
 }
+/* Stilizare selectie text (::selection) */
+::selection {
+  background-color: var(--culoare-highlight);
+  color: var(--culoare-text-inchis);
+}
+
+::-moz-selection {
+  background-color: var(--culoare-highlight);
+  color: var(--culoare-text-inchis);
+}
