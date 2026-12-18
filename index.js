@@ -1,6 +1,7 @@
 const express = require("express");
 const path = require("path");
 const fs = require("fs");
+const sharp = require("sharp");
 
 const app = express();
 const PORT = 8080;
@@ -113,14 +114,88 @@ app.use((req, res, next) => {
     }
     next();
 });
+async function pregatescGalerie() {
+  const caleJson = path.join(__dirname, "resurse", "json", "galerie.json");
+  const dateGalerie = JSON.parse(fs.readFileSync(caleJson, "utf8"));
 
+  // Variabila de data/ora (usor de schimbat la prezentare pentru testare)
+  const dataCurenta = new Date();
+  // Exemplu de test:
+  // const dataCurenta = new Date("2026-12-17T16:32:24");
+
+  const oraCurenta = dataCurenta.getHours();
+
+  // Filtrare pe interval inchis [start, end]
+  let imaginiFiltrate = dateGalerie.imagini.filter((img) => {
+    if (!Array.isArray(img.intervale_ore)) return false;
+    return img.intervale_ore.some(([start, end]) => oraCurenta >= start && oraCurenta <= end);
+  });
+
+  // Trunchiere la numar par pentru pastrarea zig-zag-ului
+  if (imaginiFiltrate.length % 2 !== 0) {
+    imaginiFiltrate = imaginiFiltrate.slice(0, imaginiFiltrate.length - 1);
+  }
+
+  // Folderele pentru imaginile mari, medii si mici
+  const caleRelativaGalerie = dateGalerie.cale_galerie.replace(/^\/+/, "");
+  const folderMare = path.join(__dirname, caleRelativaGalerie);
+  const folderMediu = path.join(folderMare, "mediu");
+  const folderMic = path.join(folderMare, "mic");
+
+  fs.mkdirSync(folderMediu, { recursive: true });
+  fs.mkdirSync(folderMic, { recursive: true });
+
+  // Generare automata cu sharp (doar daca fisierul nu exista deja)
+  for (const img of imaginiFiltrate) {
+    const caleSursa = path.join(folderMare, img.cale_relativa);
+    if (!fs.existsSync(caleSursa)) continue;
+
+    const caleMediu = path.join(folderMediu, img.cale_relativa);
+    const caleMic = path.join(folderMic, img.cale_relativa);
+
+    if (!fs.existsSync(caleMediu)) {
+      await sharp(caleSursa).resize({ width: 300 }).toFile(caleMediu);
+    }
+    if (!fs.existsSync(caleMic)) {
+      await sharp(caleSursa).resize({ width: 180 }).toFile(caleMic);
+    }
+  }
+
+  return {
+    caleGalerie: dateGalerie.cale_galerie,
+    imaginiGalerie: imaginiFiltrate,
+    oraAfisata: dataCurenta.toTimeString().slice(0, 8),
+  };
+}
 app.get("/favicon.ico", (req, res) => {
     res.sendFile(path.join(__dirname, "resurse", "imagini", "favicon.ico"));
 });
 
-app.get(["/", "/index", "/home"], (req, res) => {
-    res.render("pagini/index");
+app.get(["/", "/index", "/home"], async (req, res) => {
+  try {
+    const galerie = await pregatescGalerie();
+    res.render("pagini/index", {
+      ip: req.ip,
+      ...galerie,
+    });
+  } catch (err) {
+    console.error("Eroare la incarcarea galeriei:", err);
+    afisareEroare(res);
+  }
 });
+
+app.get("/galerie", async (req, res) => {
+  try {
+    const galerie = await pregatescGalerie();
+    res.render("pagini/galerie", {
+      ip: req.ip,
+      ...galerie,
+    });
+  } catch (err) {
+    console.error("Eroare la incarcarea paginii galerie:", err);
+    afisareEroare(res);
+  }
+}); 
 
 app.get("/{*splat}", (req, res) => {
     const rawParam = req.params.splat;

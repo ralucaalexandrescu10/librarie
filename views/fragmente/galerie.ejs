@@ -1,0 +1,28 @@
+<section class="sectiune-galerie" id="galerie-statica">
+  <h2>Galerie statică</h2>
+  <% if (imaginiGalerie && imaginiGalerie.length > 0) { %>
+    <div class="galerie-grid">
+      <% for (const img of imaginiGalerie) { %>
+        <figure class="galerie-item">
+          <picture>
+            <source srcset="<%= caleGalerie %>/mic/<%= img.cale_relativa %>" media="(max-width: 600px)">
+            <source srcset="<%= caleGalerie %>/mediu/<%= img.cale_relativa %>" media="(max-width: 1024px)">
+            <img
+              src="<%= caleGalerie %>/<%= img.cale_relativa %>"
+              alt="<%= img.alternativ || img.nume_imag %>"
+              title="<%= img.descriere_imag %>"
+            >
+          </picture>
+          <figcaption>
+            <%= img.descriere_imag %>
+            <% if (img.atribuire) { %>
+              <small class="atribuire-galerie">(<%= img.atribuire %>)</small>
+            <% } %>
+          </figcaption>
+        </figure>
+      <% } %>
+    </div>
+  <% } else { %>
+    <p>Momentan nu sunt imagini disponibile pentru intervalul orar curent.</p>
+  <% } %>
+</section>

@@ -1,0 +1,68 @@
+{
+  "cale_galerie": "/resurse/imagini/galerie",
+  "imagini": [
+    {
+      "cale_relativa": "pozacarte.jpg",
+      "nume_imag": "Bibliotecă istorică",
+      "alternativ": "Interior de bibliotecă istorică cu rafturi înalte",
+      "descriere_imag": "Atmosfera unei biblioteci istorice pline de volume rare.",
+      "intervale_ore": [[9, 23]],
+      "atribuire": "Autor: Diliff, Sursa: Wikimedia Commons, Licență: CC BY-SA 3.0"
+    },
+    {
+      "cale_relativa": "carte1.jpg",
+      "nume_imag": "Ediție clasică",
+      "alternativ": "Volume de literatură clasică așezate pe raft",
+      "descriere_imag": "Selecție de literatură clasică pentru lecturi de seară.",
+      "intervale_ore": [[0, 12], [14, 16], [19, 23]]
+    },
+    {
+      "cale_relativa": "carte2.jpg",
+      "nume_imag": "Colț de lectură",
+      "descriere_imag": "Un loc liniștit cu lumină caldă și cărți deschise.",
+      "intervale_ore": [[6, 15], [17, 23]]
+    },
+    {
+      "cale_relativa": "carte3.jpg",
+      "nume_imag": "Rafturi din librărie",
+      "alternativ": "Rafturi înalte pline cu cărți colorate",
+      "descriere_imag": "Colecția de beletristică și eseu din Librăria Pagini Vii.",
+      "intervale_ore": [[0, 23]]
+    },
+    {
+      "cale_relativa": "carte4.jpg",
+      "nume_imag": "Cărți de istorie",
+      "alternativ": "Volume vechi de istorie pe o masă de lemn",
+      "descriere_imag": "Ediții de istorie universală și românească.",
+      "intervale_ore": [[8, 22]]
+    },
+    {
+      "cale_relativa": "carte5.jpg",
+      "nume_imag": "Lectură și cafea",
+      "alternativ": "Carte deschisă lângă o ceașcă de cafea",
+      "descriere_imag": "Pauza perfectă de lectură în fiecare după-amiază.",
+      "intervale_ore": [[10, 14], [18, 23]]
+    },
+    {
+      "cale_relativa": "carte6.jpg",
+      "nume_imag": "Cărți noi",
+      "alternativ": "Teanc de cărți noi pregătite pentru cititori",
+      "descriere_imag": "Noutăți editoriale și lansări ale lunii.",
+      "intervale_ore": [[0, 10], [14, 23]]
+    },
+    {
+      "cale_relativa": "carte7.jpg",
+      "nume_imag": "Literatură universală",
+      "alternativ": "Coperți de cărți de literatură universală",
+      "descriere_imag": "Romane premiate din literatura internațională.",
+      "intervale_ore": [[7, 13], [19, 23]]
+    },
+    {
+      "cale_relativa": "carte8.jpg",
+      "nume_imag": "Ediții de colecție",
+      "alternativ": "Volume legate în piele și ediții speciale",
+      "descriere_imag": "Cărți rare și ediții cadou pentru colecționari.",
+      "intervale_ore": [[0, 23]]
+    }
+  ]
+}
