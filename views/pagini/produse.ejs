@@ -6,7 +6,7 @@
 <body>
     <%- include("../fragmente/header") %>
 
- <main>
+<main>
     <section class="sectiune-produse">
         <h2>
             Produsele noastre
@@ -24,60 +24,49 @@
                 "Iulie", "August", "Septembrie", "Octombrie", "Noiembrie", "Decembrie"
             ];
             const listaProduse = locals.produse || [];
+
+            const paginiLista = listaProduse.map(p => Number(p.nr_pagini) || 0);
+            const paginiMin = paginiLista.length ? Math.min(...paginiLista) : 0;
+            const paginiMax = paginiLista.length ? Math.max(...paginiLista) : 1000;
+
+            const subcategoriiUnice = [...new Set(listaProduse.map(p => p.subcategorie).filter(Boolean))];
+            const limbiUnice = [...new Set(listaProduse.map(p => p.limba).filter(Boolean))];
+            const edituriUnice = [...new Set(listaProduse.map(p => p.editura).filter(Boolean))];
+            const categoriiUnice = [...new Set(listaProduse.map(p => p.categorie).filter(Boolean))];
         %>
 
         <% if (listaProduse.length === 0) { %>
             <p class="mesaj-gol">Nu există produse în această categorie.</p>
         <% } %>
-<%
-            const preturi = listaProduse.map(p => Number(p.pret));
-            const pretMin = preturi.length ? Math.floor(Math.min(...preturi)) : 0;
-            const pretMax = preturi.length ? Math.ceil(Math.max(...preturi)) : 100;
-
-            const limbiUnice = [...new Set(listaProduse.map(p => p.limba).filter(Boolean))];
-            const edituriUnice = [...new Set(listaProduse.map(p => p.editura).filter(Boolean))];
-            const categoriiUnice = [...new Set(listaProduse.map(p => p.categorie).filter(Boolean))];
-
-            const setTeme = new Set();
-            for (let p of listaProduse) {
-                if (p.teme) {
-                    p.teme.split(",").forEach(t => {
-                        const temaCurata = t.trim();
-                        if (temaCurata) setTeme.add(temaCurata);
-                    });
-                }
-            }
-            const temeUnice = [...setTeme];
-        %>
 
         <section id="sectiune-filtre" aria-label="Filtrare produse">
             <h3>Filtrare cărți</h3>
 
             <div class="grid-filtre">
-                <!-- 1. Input de tip text -->
+                <!-- 1. Input text -> Nume carte -->
                 <div class="grup-filtru">
                     <label for="inp-nume">Nume carte:</label>
                     <input type="text" id="inp-nume" placeholder="Caută după titlu..." value="">
                 </div>
 
-                <!-- 2. Input de tip range -->
+                <!-- 2. Input range -> Nr. pagini minim -->
                 <div class="grup-filtru">
-                    <label for="inp-pret">Preț maxim:</label>
+                    <label for="inp-pagini">Nr. minim de pagini:</label>
                     <div class="range-wrap">
-                        <span><%= pretMin %> lei</span>
+                        <span><%= paginiMin %></span>
                         <input
                             type="range"
-                            id="inp-pret"
-                            min="<%= pretMin %>"
-                            max="<%= pretMax %>"
-                            step="1"
-                            value="<%= pretMax %>"
+                            id="inp-pagini"
+                            min="<%= paginiMin %>"
+                            max="<%= paginiMax %>"
+                            step="10"
+                            value="<%= paginiMin %>"
                         >
-                        <span><%= pretMax %> lei (<span id="val-range-pret"><%= pretMax %></span>)</span>
+                        <span><%= paginiMax %> (<span id="val-range-pagini"><%= paginiMin %></span>)</span>
                     </div>
                 </div>
 
-                <!-- 3. Datalist -->
+                <!-- 3. Datalist -> Editura -->
                 <div class="grup-filtru">
                     <label for="inp-editura">Editură:</label>
                     <input list="lista-edituri" id="inp-editura" placeholder="Alege sau scrie editura..." value="">
@@ -88,24 +77,22 @@
                     </datalist>
                 </div>
 
-                <!-- 4. Grup de inputuri de tip radio -->
+                <!-- 4. Radio buttons -> Subcategorie -->
                 <fieldset class="grup-filtru">
-                    <legend>Semn de carte inclus:</legend>
+                    <legend>Subcategorie:</legend>
                     <label>
-                        <input type="radio" name="gr_semn" value="toate" checked>
-                        Oricare
+                        <input type="radio" name="gr_subcategorie" value="toate" checked>
+                        Toate
                     </label>
-                    <label>
-                        <input type="radio" name="gr_semn" value="da">
-                        Da
-                    </label>
-                    <label>
-                        <input type="radio" name="gr_semn" value="nu">
-                        Nu
-                    </label>
+                    <% for (let sub of subcategoriiUnice) { %>
+                        <label>
+                            <input type="radio" name="gr_subcategorie" value="<%= sub %>">
+                            <%= sub.charAt(0).toUpperCase() + sub.slice(1).replace(/_/g, " ") %>
+                        </label>
+                    <% } %>
                 </fieldset>
 
-                <!-- 5. Grup de inputuri de tip checkbox -->
+                <!-- 5. Checkbox -> Limba -->
                 <fieldset class="grup-filtru">
                     <legend>Limbă:</legend>
                     <% for (let lmb of limbiUnice) { %>
@@ -116,13 +103,13 @@
                     <% } %>
                 </fieldset>
 
-                <!-- 6. Textarea -->
+                <!-- 6. Textarea -> Cuvinte cheie cu + si - in descriere -->
                 <div class="grup-filtru">
-                    <label for="inp-descriere">Cuvânt cheie în descriere:</label>
-                    <textarea id="inp-descriere" rows="2" placeholder="Ex: Barcelona, istorie, prietenie..."></textarea>
+                    <label for="inp-descriere">Cuvinte cheie descriere (+da -nu):</label>
+                    <textarea id="inp-descriere" rows="2" placeholder="Ex: +mister +istorie -copii"></textarea>
                 </div>
 
-                <!-- 7. Select simplu -->
+                <!-- 7. Select simplu -> Categorie -->
                 <div class="grup-filtru">
                     <label for="inp-categorie">Categorie:</label>
                     <select id="inp-categorie">
@@ -133,29 +120,24 @@
                     </select>
                 </div>
 
-                <!-- 8. Select multiplu -->
+                <!-- 8. Select multiplu -> Intervale de pret -->
                 <div class="grup-filtru">
-                    <label for="inp-teme">Teme (Ctrl + click pentru mai multe):</label>
-                    <select id="inp-teme" multiple size="4">
-                        <% for (let tm of temeUnice) { %>
-                            <option value="<%= tm %>" selected><%= tm %></option>
-                        <% } %>
+                    <label for="inp-pret-interval">Intervale de preț (Ctrl + click):</label>
+                    <select id="inp-pret-interval" multiple size="4">
+                        <option value="0-30" selected>0 - 30 lei</option>
+                        <option value="30-50" selected>30 - 50 lei</option>
+                        <option value="50-75" selected>50 - 75 lei</option>
+                        <option value="75-150" selected>75 - 150 lei</option>
                     </select>
                 </div>
             </div>
+
+            <div class="actiuni-filtre">
+                <button type="button" id="btn-filtrare">Filtrează</button>
+                <button type="button" id="btn-resetare">Resetează</button>
+            </div>
         </section>
 
-        <script>
-            document.addEventListener("DOMContentLoaded", () => {
-                const inpPret = document.getElementById("inp-pret");
-                const valRangePret = document.getElementById("val-range-pret");
-                if (inpPret && valRangePret) {
-                    inpPret.addEventListener("input", () => {
-                        valRangePret.textContent = inpPret.value;
-                    });
-                }
-            });
-        </script>
         <div class="grid-produse">
             <% for (let prod of listaProduse) { %>
                 <%
@@ -166,7 +148,16 @@
                     const dataIso = `${an}-${lunaNum}-${ziNum}`;
                     const dataFormatata = `${zileSaptamana[dataObj.getDay()]}, ${ziNum}-${luniAn[dataObj.getMonth()]}-${an}`;
                 %>
-                <article id="articol_<%= prod.id %>" class="produs <%= prod.categorie %>">
+                <article
+                    id="articol_<%= prod.id %>"
+                    class="produs <%= prod.categorie %>"
+                    data-categorie="<%= prod.categorie %>"
+                    data-subcategorie="<%= prod.subcategorie %>"
+                    data-editura="<%= prod.editura %>"
+                    data-pagini="<%= prod.nr_pagini %>"
+                    data-pret="<%= prod.pret %>"
+                    data-limba="<%= prod.limba %>"
+                >
                     <h3 class="titlu-produs">
                         <a href="/produs/<%= prod.id %>"><%= prod.nume %></a>
                     </h3>
@@ -198,8 +189,117 @@
             <% } %>
         </div>
     </section>
-</main>   
+
+    <script>
+        (function () {
+            const inpNume = document.getElementById("inp-nume");
+            const inpPagini = document.getElementById("inp-pagini");
+            const valRangePagini = document.getElementById("val-range-pagini");
+            const inpEditura = document.getElementById("inp-editura");
+            const inpDescriere = document.getElementById("inp-descriere");
+            const inpCategorie = document.getElementById("inp-categorie");
+            const inpPretInterval = document.getElementById("inp-pret-interval");
+            const btnFiltrare = document.getElementById("btn-filtrare");
+            const btnResetare = document.getElementById("btn-resetare");
+            const articole = Array.from(document.querySelectorAll(".grid-produse .produs"));
+
+            if (inpPagini && valRangePagini) {
+                inpPagini.addEventListener("input", () => {
+                    valRangePagini.textContent = inpPagini.value;
+                });
+            }
+
+            function aplicaFiltrare() {
+                const valNume = inpNume.value.trim().toLowerCase();
+                const valPaginiMin = Number(inpPagini.value);
+                const valEditura = inpEditura.value.trim().toLowerCase();
+                const valCategorie = inpCategorie.value;
+
+                const radioSub = document.querySelector('input[name="gr_subcategorie"]:checked');
+                const valSubcategorie = radioSub ? radioSub.value : "toate";
+
+                const limbiBifate = Array.from(document.querySelectorAll('input[name="gr_limba"]:checked'))
+                    .map(cb => cb.value.toLowerCase());
+
+                const intervalePret = Array.from(inpPretInterval.selectedOptions)
+                    .map(opt => {
+                        const [minP, maxP] = opt.value.split("-").map(Number);
+                        return { min: minP, max: maxP };
+                    });
+
+                const textDescr = inpDescriere.value.trim().toLowerCase();
+                const cuvintePlus = [];
+                const cuvinteMinus = [];
+
+                if (textDescr) {
+                    const tokenuri = textDescr.split(/\s+/);
+                    for (const tok of tokenuri) {
+                        if (tok.startsWith("+") && tok.length > 1) {
+                            cuvintePlus.push(tok.slice(1));
+                        } else if (tok.startsWith("-") && tok.length > 1) {
+                            cuvinteMinus.push(tok.slice(1));
+                        }
+                    }
+                }
+
+                for (const art of articole) {
+                    const titlu = art.querySelector(".titlu-produs").textContent.trim().toLowerCase();
+                    const descriere = art.querySelector(".descriere-produs").textContent.trim().toLowerCase();
+                    const categorie = art.dataset.categorie;
+                    const subcategorie = art.dataset.subcategorie;
+                    const editura = (art.dataset.editura || "").toLowerCase();
+                    const pagini = Number(art.dataset.pagini);
+                    const pret = Number(art.dataset.pret);
+                    const limba = (art.dataset.limba || "").toLowerCase();
+
+                    const okNume = !valNume || titlu.includes(valNume);
+                    const okPagini = pagini >= valPaginiMin;
+                    const okEditura = !valEditura || editura.includes(valEditura);
+                    const okCategorie = valCategorie === "toate" || categorie === valCategorie;
+                    const okSubcategorie = valSubcategorie === "toate" || subcategorie === valSubcategorie;
+                    const okLimba = limbiBifate.includes(limba);
+
+                    const okPret = intervalePret.length === 0 ||
+                        intervalePret.some(intv => pret >= intv.min && pret <= intv.max);
+
+                    const okPlus = cuvintePlus.length === 0 ||
+                        cuvintePlus.some(cuv => descriere.includes(cuv));
+                    const okMinus = cuvinteMinus.length === 0 ||
+                        cuvinteMinus.every(cuv => !descriere.includes(cuv));
+
+                    const vizibil = okNume && okPagini && okEditura && okCategorie &&
+                        okSubcategorie && okLimba && okPret && okPlus && okMinus;
+
+                    art.style.display = vizibil ? "" : "none";
+                }
+            }
+
+            if (btnFiltrare) {
+                btnFiltrare.addEventListener("click", aplicaFiltrare);
+            }
+
+            if (btnResetare) {
+                btnResetare.addEventListener("click", () => {
+                    inpNume.value = "";
+                    inpPagini.value = inpPagini.min;
+                    valRangePagini.textContent = inpPagini.min;
+                    inpEditura.value = "";
+                    inpDescriere.value = "";
+                    inpCategorie.value = "toate";
+
+                    const radioToate = document.querySelector('input[name="gr_subcategorie"][value="toate"]');
+                    if (radioToate) radioToate.checked = true;
+
+                    document.querySelectorAll('input[name="gr_limba"]').forEach(cb => cb.checked = true);
+                    Array.from(inpPretInterval.options).forEach(opt => opt.selected = true);
+
+                    articole.forEach(art => art.style.display = "");
+                });
+            }
+        })();
+    </script>
+</main>
 
     <%- include("../fragmente/footer") %>
 </body>
-</html>
+</html> 
