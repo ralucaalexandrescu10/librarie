@@ -12,7 +12,7 @@
 
             <% for (let carte of locals.produse) { %>
                 <article>
-                    <h3><%= carte.nume %></h3>
+                     <h3><a href="/produs/<%= carte.id %>"><%= carte.nume %></a></h3>
                     <p>Categorie: <%= carte.categorie %></p>
                     <p>Subcategorie: <%= carte.subcategorie %></p>
                     <p><%= carte.descriere %></p>

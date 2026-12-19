@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <%- include("../fragmente/head") %>
+</head>
+<body>
+    <%- include("../fragmente/header") %>
+
+    <main>
+        <section id="detalii-produs">
+            <h2><%= locals.prod.nume %></h2>
+            <p><strong>Categorie:</strong> <%= locals.prod.categorie %></p>
+            <p><strong>Subcategorie:</strong> <%= locals.prod.subcategorie %></p>
+            <p><strong>Descriere:</strong> <%= locals.prod.descriere %></p>
+
+            <ul>
+                <li><strong>Preț:</strong> <%= locals.prod.pret %> lei</li>
+                <li><strong>Autor:</strong> <%= locals.prod.autor %></li>
+                <li><strong>Editură:</strong> <%= locals.prod.editura %></li>
+                <li><strong>An apariție:</strong> <%= locals.prod.an_aparitie %></li>
+                <li><strong>ISBN:</strong> <%= locals.prod.isbn %></li>
+                <li><strong>Nr. pagini:</strong> <%= locals.prod.nr_pagini %></li>
+                <li><strong>Limbă:</strong> <%= locals.prod.limba %></li>
+                <li><strong>Teme:</strong> <%= locals.prod.teme %></li>
+                <li><strong>Data adăugării:</strong> <%= locals.prod.data_adaugare %></li>
+                <li><strong>Semn de carte inclus:</strong> <%= locals.prod.semn_carte_inclus ? "Da" : "Nu" %></li>
+            </ul>
+
+            <p><a href="/produse">&larr; Înapoi la produse</a></p>
+        </section>
+    </main>
+
+    <%- include("../fragmente/footer") %>
+</body>
+</html>
