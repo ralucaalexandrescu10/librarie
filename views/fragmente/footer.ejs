@@ -1,4 +1,4 @@
-<footer id="subsol">
+ <footer id="subsol">
     <address>
         Telefon: <a href="tel:+40210000123">+40 21 000 0123</a><br>
         Adresă: <a href="https://www.google.com/maps/search/?api=1&amp;query=Facultatea+de+Matematica+si+Informatica+Bucuresti" target="_blank" rel="noopener noreferrer">Strada Lecturii nr. 14, sector 1<br>București, cod poștal 010014</a><br>
@@ -13,4 +13,31 @@
     <!-- Task 13.3: Link in footer catre inceputul paginii -->
     <p><a href="#">Înapoi la începutul paginii</a></p>
     <p class="banner-print">Acesta este un proiect școlar!</p>
-</footer> 
+</footer>
+
+<script>
+    (function () {
+        const switchTema = document.getElementById("btn-tema");
+        const iconTema = document.getElementById("icon-tema");
+        const temaSalvata = localStorage.getItem("tema");
+
+        function aplicaTema(esteDark) {
+            document.body.classList.toggle("dark", esteDark);
+            if (switchTema) switchTema.checked = esteDark;
+            if (iconTema) {
+                iconTema.className = esteDark ? "fa-solid fa-sun" : "fa-solid fa-moon";
+            }
+        }
+
+        // Aplică tema salvată la încărcarea paginii
+        aplicaTema(temaSalvata === "dark");
+
+        if (switchTema) {
+            switchTema.addEventListener("change", () => {
+                const esteDark = switchTema.checked;
+                localStorage.setItem("tema", esteDark ? "dark" : "light");
+                aplicaTema(esteDark);
+            });
+        }
+    })();
+</script>

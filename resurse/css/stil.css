@@ -639,3 +639,32 @@ fieldset.grup-filtru {
 .form-range::-webkit-slider-runnable-track {
   background-color: #d7c7b2;
 }
+/* Theme Light / Dark cu variabile CSS */
+body.dark {
+  --culoare-fundal: #1e1915;
+  --culoare-fundal-secundar: #2b231d;
+  --culoare-text: #f3ece2;
+  --culoare-border: #8b7355;
+  background-color: #1e1915 !important;
+  color: #f3ece2 !important;
+}
+
+body.dark header,
+body.dark footer,
+body.dark #sectiune-filtre,
+body.dark .grid-produse .produs {
+  background-color: #2b231d !important;
+  color: #f3ece2 !important;
+  border-color: #8b7355 !important;
+}
+
+body.dark a {
+  color: #f5d6a7;
+}
+
+body.dark .form-control,
+body.dark .form-select {
+  background-color: #3a3028;
+  color: #f3ece2;
+  border-color: #8b7355;
+}
