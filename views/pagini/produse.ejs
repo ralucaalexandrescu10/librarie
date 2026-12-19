@@ -134,6 +134,9 @@
 
             <div class="actiuni-filtre">
                 <button type="button" id="btn-filtrare">Filtrează</button>
+                <button type="button" id="btn-sortare-cresc">Sortează crescător</button>
+                <button type="button" id="btn-sortare-desc">Sortează descrescător</button>
+                <button type="button" id="btn-calculeaza">Calculează preț mediu</button>
                 <button type="button" id="btn-resetare">Resetează</button>
             </div>
         </section>
@@ -189,9 +192,9 @@
             <% } %>
         </div>
     </section>
-
-    <script>
+<script>
         (function () {
+            const containerProduse = document.querySelector(".grid-produse");
             const inpNume = document.getElementById("inp-nume");
             const inpPagini = document.getElementById("inp-pagini");
             const valRangePagini = document.getElementById("val-range-pagini");
@@ -200,6 +203,9 @@
             const inpCategorie = document.getElementById("inp-categorie");
             const inpPretInterval = document.getElementById("inp-pret-interval");
             const btnFiltrare = document.getElementById("btn-filtrare");
+            const btnSortareCresc = document.getElementById("btn-sortare-cresc");
+            const btnSortareDesc = document.getElementById("btn-sortare-desc");
+            const btnCalculeaza = document.getElementById("btn-calculeaza");
             const btnResetare = document.getElementById("btn-resetare");
             const articole = Array.from(document.querySelectorAll(".grid-produse .produs"));
 
@@ -274,8 +280,64 @@
                 }
             }
 
+            // Sortare dupa 2 chei: 1) pret, 2) titlu (valori unice)
+            function sorteazaProduse(semn) {
+                const sortate = [...articole].sort((a, b) => {
+                    const pretA = Number(a.dataset.pret);
+                    const pretB = Number(b.dataset.pret);
+
+                    if (pretA !== pretB) {
+                        return (pretA - pretB) * semn;
+                    }
+
+                    const numeA = a.querySelector(".titlu-produs").textContent.trim().toLowerCase();
+                    const numeB = b.querySelector(".titlu-produs").textContent.trim().toLowerCase();
+                    return numeA.localeCompare(numeB, "ro") * semn;
+                });
+
+                for (const art of sortate) {
+                    containerProduse.appendChild(art);
+                }
+            }
+
+            // Calculare suma + medie in div fix creat dinamic, dispare dupa 2 secunde
+            function calculeazaPreturi() {
+                const vechi = document.getElementById("popup-calcul-pret");
+                if (vechi) vechi.remove();
+
+                const vizibile = articole.filter(art => art.style.display !== "none");
+                const div = document.createElement("div");
+                div.id = "popup-calcul-pret";
+
+                if (vizibile.length === 0) {
+                    div.textContent = "Nu există produse afișate pentru calcul.";
+                } else {
+                    const suma = vizibile.reduce((acc, art) => acc + Number(art.dataset.pret), 0);
+                    const media = suma / vizibile.length;
+                    div.textContent = `Cărți afișate: ${vizibile.length} | Sumă: ${suma.toFixed(2)} lei | Medie: ${media.toFixed(2)} lei`;
+                }
+
+                document.body.appendChild(div);
+
+                setTimeout(() => {
+                    div.remove();
+                }, 2000);
+            }
+
             if (btnFiltrare) {
                 btnFiltrare.addEventListener("click", aplicaFiltrare);
+            }
+
+            if (btnSortareCresc) {
+                btnSortareCresc.addEventListener("click", () => sorteazaProduse(1));
+            }
+
+            if (btnSortareDesc) {
+                btnSortareDesc.addEventListener("click", () => sorteazaProduse(-1));
+            }
+
+            if (btnCalculeaza) {
+                btnCalculeaza.addEventListener("click", calculeazaPreturi);
             }
 
             if (btnResetare) {
@@ -298,6 +360,7 @@
             }
         })();
     </script>
+    
 </main>
 
     <%- include("../fragmente/footer") %>
