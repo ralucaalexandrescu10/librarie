@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <%- include("../fragmente/head") %>
+</head>
+<body>
+    <%- include("../fragmente/header") %>
+
+    <main>
+        <section id="lista-produse">
+            <h2>Produsele noastre (Cărți)</h2>
+
+            <% for (let carte of locals.produse) { %>
+                <article>
+                    <h3><%= carte.nume %></h3>
+                    <p>Categorie: <%= carte.categorie %></p>
+                    <p>Subcategorie: <%= carte.subcategorie %></p>
+                    <p><%= carte.descriere %></p>
+                    <ul>
+                        <li>Preț: <%= carte.pret %> lei</li>
+                        <li>Nr. pagini: <%= carte.nr_pagini %></li>
+                        <li>Editură: <%= carte.editura %></li>
+                        <li>Limbă: <%= carte.limba %></li>
+                        <li>Teme: <%= carte.teme %></li>
+                        <li>Data adăugării: <%= carte.data_adaugare %></li>
+                        <li>Semn de carte inclus: <%= carte.semn_carte_inclus ? "Da" : "Nu" %></li>
+                    </ul>
+                </article>
+            <% } %>
+        </section>
+    </main>
+
+    <%- include("../fragmente/footer") %>
+</body>
+</html>

@@ -196,7 +196,42 @@ app.get("/galerie", async (req, res) => {
     afisareEroare(res);
   }
 }); 
+app.get("/produse", (req, res) => {
+    const produseDemo = [
+        {
+            id: 1,
+            nume: "Umbra vântului",
+            descriere: "Un roman plin de mister și aventură petrecut în Barcelona postbelică.",
+            categorie: "beletristica",
+            subcategorie: "brosata",
+            pret: 45,
+            nr_pagini: 480,
+            editura: "Polirom",
+            limba: "romana",
+            teme: "mister, drama, Barcelona",
+            data_adaugare: "2025-11-12",
+            semn_carte_inclus: true
+        },
+        {
+            id: 2,
+            nume: "Micul prinț",
+            descriere: "O poveste poetică și filozofică despre prietenie și călătorie.",
+            categorie: "copii",
+            subcategorie: "cartonata",
+            pret: 28,
+            nr_pagini: 96,
+            editura: "Art",
+            limba: "franceza",
+            teme: "clasic, aventura, filosofie",
+            data_adaugare: "2026-01-15",
+            semn_carte_inclus: true
+        }
+    ];
 
+    res.render("pagini/produse", {
+        produse: produseDemo
+    });
+});
 app.get("/{*splat}", (req, res) => {
     const rawParam = req.params.splat;
     const pagina = (Array.isArray(rawParam) ? rawParam.join("/") : (rawParam || ""))
