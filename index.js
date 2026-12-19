@@ -2,9 +2,17 @@ const express = require("express");
 const path = require("path");
 const fs = require("fs");
 const sharp = require("sharp");
+const { Pool } = require("pg");
 
 const app = express();
 const PORT = 8080;
+const pool = new Pool({
+    database: "librarie",
+    user: "user_librarie",
+    password: "parola_librarie",
+    host: "localhost",
+    port: 5432
+});
 
 console.log("Calea folderului (__dirname):", __dirname);
 console.log("Calea fisierului (__filename):", __filename);
@@ -196,64 +204,39 @@ app.get("/galerie", async (req, res) => {
     afisareEroare(res);
   }
 }); 
-const produseDemo = [
-    {
-        id: 1,
-        nume: "Umbra vântului",
-        descriere: "Un roman plin de mister și aventură petrecut în Barcelona postbelică.",
-        categorie: "beletristica",
-        subcategorie: "brosata",
-        pret: 45,
-        nr_pagini: 480,
-        editura: "Polirom",
-        limba: "romana",
-        teme: "mister, drama, Barcelona",
-        data_adaugare: "2025-11-12",
-        semn_carte_inclus: true,
-        autor: "Carlos Ruiz Zafon",
-        an_aparitie: 2001,
-        isbn: "978-973-46-1234-1"
-    },
-    {
-        id: 2,
-        nume: "Micul prinț",
-        descriere: "O poveste poetică și filozofică despre prietenie și călătorie.",
-        categorie: "copii",
-        subcategorie: "cartonata",
-        pret: 28,
-        nr_pagini: 96,
-        editura: "Art",
-        limba: "franceza",
-        teme: "clasic, aventura, filosofie",
-        data_adaugare: "2026-01-15",
-        semn_carte_inclus: true,
-        autor: "Antoine de Saint-Exupery",
-        an_aparitie: 1943,
-        isbn: "978-606-710-201-2"
+app.get("/produse", async (req, res) => {
+    try {
+        const rezultat = await pool.query("SELECT * FROM carti ORDER BY id ASC");
+        res.render("pagini/produse", {
+            produse: rezultat.rows
+        });
+    } catch (err) {
+        console.error("Eroare la citirea produselor din baza de date:", err);
+        afisareEroare(res);
     }
-];
-
-app.get("/produse", (req, res) => {
-    res.render("pagini/produse", {
-        produse: produseDemo
-    });
 });
 
-app.get("/produs/:id", (req, res) => {
+app.get("/produs/:id", async (req, res) => {
     if (!/^\d+$/.test(req.params.id)) {
         return afisareEroare(res, 404);
     }
 
     const idCarte = Number(req.params.id);
-    const carteGasita = produseDemo.find((c) => c.id === idCarte);
 
-    if (!carteGasita) {
-        return afisareEroare(res, 404);
+    try {
+        const rezultat = await pool.query("SELECT * FROM carti WHERE id = $1", [idCarte]);
+
+        if (rezultat.rows.length === 0) {
+            return afisareEroare(res, 404);
+        }
+
+        res.render("pagini/produs", {
+            prod: rezultat.rows[0]
+        });
+    } catch (err) {
+        console.error("Eroare la citirea produsului din baza de date:", err);
+        afisareEroare(res);
     }
-
-    res.render("pagini/produs", {
-        prod: carteGasita
-    });
 });
 app.get("/{*splat}", (req, res) => {
     const rawParam = req.params.splat;
