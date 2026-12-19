@@ -1,4 +1,4 @@
-<header>
+ <header>
     <!-- Icon static -->
     <p><i class="fa-solid fa-book"></i> Lectură plăcută</p>
 
@@ -39,12 +39,15 @@
                     <span class="text-meniu">Produse</span>
                 </a>
                 <ul class="submeniu">
-                    <li><a href="/produse">Toate</a></li>
-                    <li><a href="/produse?tip=beletristica">Beletristică</a></li>
-                    <li><a href="/produse?tip=stiinta">Știință</a></li>
-                    <li><a href="/produse?tip=istorie">Istorie</a></li>
-                    <li><a href="/produse?tip=dezvoltare">Dezvoltare personală</a></li>
-                    <li><a href="/produse?tip=copii">Copii</a></li>
+                    <li><a href="/produse?categorie=toate">Toate</a></li>
+                    <% (locals.categorii || []).forEach((categ) => { %>
+                        <% const numeAfisat = categ.replace(/_/g, " "); %>
+                        <li>
+                            <a href="/produse?categorie=<%= encodeURIComponent(categ) %>">
+                                <%= numeAfisat.charAt(0).toUpperCase() + numeAfisat.slice(1) %>
+                            </a>
+                        </li>
+                    <% }); %>
                 </ul>
             </li>
 
@@ -75,4 +78,4 @@
             </li>
         </ul>
     </nav>
-</header> 
+</header>
