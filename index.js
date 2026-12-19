@@ -13,6 +13,21 @@ const pool = new Pool({
     host: "localhost",
     port: 5432
 });
+app.locals.categorii = [];
+
+async function incarcaCategorii() {
+    try {
+        const rezultat = await pool.query(
+            "SELECT unnest(enum_range(NULL::categ_carte))::text AS categorie"
+        );
+        app.locals.categorii = rezultat.rows.map((r) => r.categorie);
+        console.log("Categorii încărcate:", app.locals.categorii);
+    } catch (err) {
+        console.error("Eroare la încărcarea categoriilor din baza de date:", err);
+    }
+}
+
+incarcaCategorii();
 
 console.log("Calea folderului (__dirname):", __dirname);
 console.log("Calea fisierului (__filename):", __filename);
@@ -206,9 +221,29 @@ app.get("/galerie", async (req, res) => {
 }); 
 app.get("/produse", async (req, res) => {
     try {
-        const rezultat = await pool.query("SELECT * FROM carti ORDER BY id ASC");
+        if (app.locals.categorii.length === 0) {
+            await incarcaCategorii();
+        }
+
+        const categorieCeruta = req.query.categorie;
+        let rezultat;
+
+        if (categorieCeruta && categorieCeruta !== "toate") {
+            if (!app.locals.categorii.includes(categorieCeruta)) {
+                return afisareEroare(res, 404);
+            }
+
+            rezultat = await pool.query(
+                "SELECT * FROM carti WHERE categorie = $1 ORDER BY id ASC",
+                [categorieCeruta]
+            );
+        } else {
+            rezultat = await pool.query("SELECT * FROM carti ORDER BY id ASC");
+        }
+
         res.render("pagini/produse", {
-            produse: rezultat.rows
+            produse: rezultat.rows,
+            categorieSelectata: categorieCeruta || "toate"
         });
     } catch (err) {
         console.error("Eroare la citirea produselor din baza de date:", err);
