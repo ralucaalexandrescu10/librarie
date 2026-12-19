@@ -39,37 +39,38 @@
             <p class="mesaj-gol">Nu există produse în această categorie.</p>
         <% } %>
 
-        <section id="sectiune-filtre" aria-label="Filtrare produse">
-            <h3>Filtrare cărți</h3>
+        <section id="sectiune-filtre" class="p-3 rounded-3 mb-4" aria-label="Filtrare produse">
+            <h3 class="mb-3">Filtrare cărți</h3>
 
-            <div class="grid-filtre">
+            <div class="row g-3">
                 <!-- 1. Input text -> Nume carte -->
-                <div class="grup-filtru">
-                    <label for="inp-nume">Nume carte:</label>
-                    <input type="text" id="inp-nume" placeholder="Caută după titlu..." value="">
+                <div class="col-12 col-md-6 col-lg-3">
+                    <label for="inp-nume" class="form-label fw-bold">Nume carte:</label>
+                    <input type="text" id="inp-nume" class="form-control form-control-sm" placeholder="Caută după titlu..." value="">
                 </div>
 
                 <!-- 2. Input range -> Nr. pagini minim -->
-                <div class="grup-filtru">
-                    <label for="inp-pagini">Nr. minim de pagini:</label>
-                    <div class="range-wrap">
-                        <span><%= paginiMin %></span>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <label for="inp-pagini" class="form-label fw-bold">Nr. minim de pagini:</label>
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="small"><%= paginiMin %></span>
                         <input
                             type="range"
                             id="inp-pagini"
+                            class="form-range flex-grow-1"
                             min="<%= paginiMin %>"
                             max="<%= paginiMax %>"
                             step="10"
                             value="<%= paginiMin %>"
                         >
-                        <span><%= paginiMax %> (<span id="val-range-pagini"><%= paginiMin %></span>)</span>
+                        <span class="small"><%= paginiMax %> (<span id="val-range-pagini"><%= paginiMin %></span>)</span>
                     </div>
                 </div>
 
                 <!-- 3. Datalist -> Editura -->
-                <div class="grup-filtru">
-                    <label for="inp-editura">Editură:</label>
-                    <input list="lista-edituri" id="inp-editura" placeholder="Alege sau scrie editura..." value="">
+                <div class="col-12 col-md-6 col-lg-3">
+                    <label for="inp-editura" class="form-label fw-bold">Editură:</label>
+                    <input list="lista-edituri" id="inp-editura" class="form-control form-control-sm" placeholder="Alege sau scrie editura..." value="">
                     <datalist id="lista-edituri">
                         <% for (let ed of edituriUnice) { %>
                             <option value="<%= ed %>"></option>
@@ -77,42 +78,52 @@
                     </datalist>
                 </div>
 
-                <!-- 4. Radio buttons -> Subcategorie -->
-                <fieldset class="grup-filtru">
-                    <legend>Subcategorie:</legend>
-                    <label>
-                        <input type="radio" name="gr_subcategorie" value="toate" checked>
-                        Toate
-                    </label>
-                    <% for (let sub of subcategoriiUnice) { %>
-                        <label>
-                            <input type="radio" name="gr_subcategorie" value="<%= sub %>">
-                            <%= sub.charAt(0).toUpperCase() + sub.slice(1).replace(/_/g, " ") %>
-                        </label>
-                    <% } %>
-                </fieldset>
+                <!-- 4. Radio buttons -> Subcategorie ca toggle buttons Bootstrap -->
+                <div class="col-12 col-md-6 col-lg-3">
+                    <p class="form-label fw-bold mb-2">Subcategorie:</p>
+                    <div class="d-flex flex-wrap gap-1" role="group" aria-label="Subcategorie">
+                        <input type="radio" class="btn-check" name="gr_subcategorie" id="sub-toate" value="toate" autocomplete="off" checked>
+                        <label class="btn btn-outline-primary btn-sm" for="sub-toate">Toate</label>
+
+                        <% for (let sub of subcategoriiUnice) { %>
+                            <input type="radio" class="btn-check" name="gr_subcategorie" id="sub-<%= sub %>" value="<%= sub %>" autocomplete="off">
+                            <label class="btn btn-outline-primary btn-sm" for="sub-<%= sub %>">
+                                <%= sub.charAt(0).toUpperCase() + sub.slice(1).replace(/_/g, " ") %>
+                            </label>
+                        <% } %>
+                    </div>
+                </div>
 
                 <!-- 5. Checkbox -> Limba -->
-                <fieldset class="grup-filtru">
-                    <legend>Limbă:</legend>
-                    <% for (let lmb of limbiUnice) { %>
-                        <label>
-                            <input type="checkbox" name="gr_limba" value="<%= lmb %>" checked>
-                            <%= lmb.charAt(0).toUpperCase() + lmb.slice(1) %>
-                        </label>
-                    <% } %>
-                </fieldset>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <p class="form-label fw-bold mb-2">Limbă:</p>
+                    <div class="d-flex flex-column gap-1">
+                        <% for (let lmb of limbiUnice) { %>
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input" id="lmb-<%= lmb %>" name="gr_limba" value="<%= lmb %>" checked>
+                                <label class="form-check-label" for="lmb-<%= lmb %>">
+                                    <%= lmb.charAt(0).toUpperCase() + lmb.slice(1) %>
+                                </label>
+                            </div>
+                        <% } %>
+                    </div>
+                </div>
 
-                <!-- 6. Textarea -> Cuvinte cheie cu + si - in descriere -->
-                <div class="grup-filtru">
-                    <label for="inp-descriere">Cuvinte cheie descriere (+da -nu):</label>
-                    <textarea id="inp-descriere" rows="2" placeholder="Ex: +mister +istorie -copii"></textarea>
+                <!-- 6. Textarea cu floating label Bootstrap -->
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="form-floating">
+                        <textarea id="inp-descriere" class="form-control" placeholder="Ex: +mister -copii" style="height: 85px"></textarea>
+                        <label for="inp-descriere">Cuvinte cheie (+da -nu)</label>
+                        <div class="invalid-feedback">
+                            Fiecare cuvânt trebuie să înceapă cu + sau -.
+                        </div>
+                    </div>
                 </div>
 
                 <!-- 7. Select simplu -> Categorie -->
-                <div class="grup-filtru">
-                    <label for="inp-categorie">Categorie:</label>
-                    <select id="inp-categorie">
+                <div class="col-12 col-md-6 col-lg-3">
+                    <label for="inp-categorie" class="form-label fw-bold">Categorie:</label>
+                    <select id="inp-categorie" class="form-select form-select-sm">
                         <option value="toate" selected>oricare</option>
                         <% for (let cat of categoriiUnice) { %>
                             <option value="<%= cat %>"><%= cat.replace(/_/g, " ") %></option>
@@ -121,9 +132,9 @@
                 </div>
 
                 <!-- 8. Select multiplu -> Intervale de pret -->
-                <div class="grup-filtru">
-                    <label for="inp-pret-interval">Intervale de preț (Ctrl + click):</label>
-                    <select id="inp-pret-interval" multiple size="4">
+                <div class="col-12 col-md-6 col-lg-3">
+                    <label for="inp-pret-interval" class="form-label fw-bold">Intervale de preț:</label>
+                    <select id="inp-pret-interval" class="form-select form-select-sm" multiple size="4">
                         <option value="0-30" selected>0 - 30 lei</option>
                         <option value="30-50" selected>30 - 50 lei</option>
                         <option value="50-75" selected>50 - 75 lei</option>
@@ -132,12 +143,28 @@
                 </div>
             </div>
 
-            <div class="actiuni-filtre">
-                <button type="button" id="btn-filtrare">Filtrează</button>
-                <button type="button" id="btn-sortare-cresc">Sortează crescător</button>
-                <button type="button" id="btn-sortare-desc">Sortează descrescător</button>
-                <button type="button" id="btn-calculeaza">Calculează preț mediu</button>
-                <button type="button" id="btn-resetare">Resetează</button>
+            <!-- Butoane Bootstrap cu iconuri (pe ecran mic doar iconul) -->
+            <div class="d-flex flex-wrap gap-2 mt-3">
+                <button type="button" id="btn-filtrare" class="btn btn-primary btn-sm">
+                    <i class="bi bi-funnel-fill"></i>
+                    <span class="d-none d-md-inline ms-1">Filtrează</span>
+                </button>
+                <button type="button" id="btn-sortare-cresc" class="btn btn-secondary btn-sm">
+                    <i class="bi bi-sort-numeric-down"></i>
+                    <span class="d-none d-md-inline ms-1">Sortează crescător</span>
+                </button>
+                <button type="button" id="btn-sortare-desc" class="btn btn-secondary btn-sm">
+                    <i class="bi bi-sort-numeric-down-alt"></i>
+                    <span class="d-none d-md-inline ms-1">Sortează descrescător</span>
+                </button>
+                <button type="button" id="btn-calculeaza" class="btn btn-primary btn-sm">
+                    <i class="bi bi-calculator"></i>
+                    <span class="d-none d-md-inline ms-1">Calculează preț mediu</span>
+                </button>
+                <button type="button" id="btn-resetare" class="btn btn-outline-primary btn-sm">
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                    <span class="d-none d-md-inline ms-1">Resetează</span>
+                </button>
             </div>
         </section>
 
@@ -192,7 +219,8 @@
             <% } %>
         </div>
     </section>
-<script>
+
+    <script>
         (function () {
             const containerProduse = document.querySelector(".grid-produse");
             const inpNume = document.getElementById("inp-nume");
@@ -215,7 +243,26 @@
                 });
             }
 
+            // Validare live pentru textarea (pune / scoate is-invalid)
+            function valideazaDescriere() {
+                const text = inpDescriere.value.trim();
+                if (!text) {
+                    inpDescriere.classList.remove("is-invalid");
+                    return true;
+                }
+                const tokenuri = text.split(/\s+/);
+                const valid = tokenuri.every(tok => /^[+-]\S+$/.test(tok));
+                inpDescriere.classList.toggle("is-invalid", !valid);
+                return valid;
+            }
+
+            if (inpDescriere) {
+                inpDescriere.addEventListener("input", valideazaDescriere);
+            }
+
             function aplicaFiltrare() {
+                valideazaDescriere();
+
                 const valNume = inpNume.value.trim().toLowerCase();
                 const valPaginiMin = Number(inpPagini.value);
                 const valEditura = inpEditura.value.trim().toLowerCase();
@@ -347,9 +394,10 @@
                     valRangePagini.textContent = inpPagini.min;
                     inpEditura.value = "";
                     inpDescriere.value = "";
+                    inpDescriere.classList.remove("is-invalid");
                     inpCategorie.value = "toate";
 
-                    const radioToate = document.querySelector('input[name="gr_subcategorie"][value="toate"]');
+                    const radioToate = document.getElementById("sub-toate");
                     if (radioToate) radioToate.checked = true;
 
                     document.querySelectorAll('input[name="gr_limba"]').forEach(cb => cb.checked = true);
@@ -360,7 +408,6 @@
             }
         })();
     </script>
-    
 </main>
 
     <%- include("../fragmente/footer") %>

@@ -600,3 +600,42 @@ fieldset.grup-filtru {
   font-weight: 700;
   text-align: center;
 }
+/* Suprascriere culori Bootstrap cu tema site-ului */
+:root {
+  --bs-primary: #5c4033;
+  --bs-primary-rgb: 92, 64, 51;
+  --bs-link-color: #f5efe6;
+  --bs-link-hover-color: #ffd7a3;
+}
+
+.btn-primary {
+  --bs-btn-bg: #5c4033;
+  --bs-btn-border-color: #3e2a21;
+  --bs-btn-hover-bg: #463026;
+  --bs-btn-hover-border-color: #2f2019;
+  --bs-btn-border-width: 2px;
+  --bs-btn-border-radius: 0.6rem;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #f5efe6;
+  --bs-btn-border-color: #f5efe6;
+  --bs-btn-hover-bg: #5c4033;
+  --bs-btn-hover-border-color: #5c4033;
+  --bs-btn-active-bg: #5c4033;
+  --bs-btn-active-border-color: #3e2a21;
+  --bs-btn-border-width: 2px;
+  --bs-btn-border-radius: 0.6rem;
+}
+
+/* Range slider: bulina cu 50% mai mare (1.5rem) */
+.form-range::-webkit-slider-thumb {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: -0.5rem;
+  background-color: #5c4033;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  background-color: #d7c7b2;
+}
