@@ -6,29 +6,73 @@
 <body>
     <%- include("../fragmente/header") %>
 
-    <main>
-        <section id="lista-produse">
-            <h2>Produsele noastre (Cărți)</h2>
+ <main>
+    <section class="sectiune-produse">
+        <h2>
+            Produsele noastre
+            <% if (locals.categorieSelectata && locals.categorieSelectata !== "toate") { %>
+                — <%= locals.categorieSelectata.replace(/_/g, " ") %>
+            <% } %>
+        </h2>
 
-            <% for (let carte of locals.produse) { %>
-                <article>
-                     <h3><a href="/produs/<%= carte.id %>"><%= carte.nume %></a></h3>
-                    <p>Categorie: <%= carte.categorie %></p>
-                    <p>Subcategorie: <%= carte.subcategorie %></p>
-                    <p><%= carte.descriere %></p>
-                    <ul>
-                        <li>Preț: <%= carte.pret %> lei</li>
-                        <li>Nr. pagini: <%= carte.nr_pagini %></li>
-                        <li>Editură: <%= carte.editura %></li>
-                        <li>Limbă: <%= carte.limba %></li>
-                        <li>Teme: <%= carte.teme %></li>
-                        <li>Data adăugării: <%= carte.data_adaugare %></li>
-                        <li>Semn de carte inclus: <%= carte.semn_carte_inclus ? "Da" : "Nu" %></li>
+        <%
+            const zileSaptamana = [
+                "Duminică", "Luni", "Marți", "Miercuri", "Joi", "Vineri", "Sâmbătă"
+            ];
+            const luniAn = [
+                "Ianuarie", "Februarie", "Martie", "Aprilie", "Mai", "Iunie",
+                "Iulie", "August", "Septembrie", "Octombrie", "Noiembrie", "Decembrie"
+            ];
+            const listaProduse = locals.produse || [];
+        %>
+
+        <% if (listaProduse.length === 0) { %>
+            <p class="mesaj-gol">Nu există produse în această categorie.</p>
+        <% } %>
+
+        <div class="grid-produse">
+            <% for (let prod of listaProduse) { %>
+                <%
+                    const dataObj = new Date(prod.data_adaugare);
+                    const an = dataObj.getFullYear();
+                    const lunaNum = String(dataObj.getMonth() + 1).padStart(2, "0");
+                    const ziNum = String(dataObj.getDate()).padStart(2, "0");
+                    const dataIso = `${an}-${lunaNum}-${ziNum}`;
+                    const dataFormatata = `${zileSaptamana[dataObj.getDay()]}, ${ziNum}-${luniAn[dataObj.getMonth()]}-${an}`;
+                %>
+                <article id="articol_<%= prod.id %>" class="produs <%= prod.categorie %>">
+                    <h3 class="titlu-produs">
+                        <a href="/produs/<%= prod.id %>"><%= prod.nume %></a>
+                    </h3>
+
+                    <p class="categorie-produs">
+                        Categorie: <span><%= prod.categorie.replace(/_/g, " ") %></span>
+                    </p>
+
+                    <div class="continut-produs">
+                        <p class="descriere-produs"><%= prod.descriere %></p>
+                        <figure class="imagine-produs">
+                            <a href="/produs/<%= prod.id %>">
+                                <img src="<%= prod.imagine %>" alt="<%= prod.nume %>">
+                            </a>
+                        </figure>
+                    </div>
+
+                    <ul class="lista-caracteristici">
+                        <li><span class="nume-caract">Preț:</span> <span class="val-pret"><%= Number(prod.pret).toFixed(2) %></span> lei</li>
+                        <li><span class="nume-caract">Limbă:</span> <span class="val-limba"><%= prod.limba %></span></li>
+                        <li><span class="nume-caract">Teme:</span> <span class="val-teme"><%= prod.teme %></span></li>
+                        <li>
+                            <span class="nume-caract">Data adăugării:</span>
+                            <time datetime="<%= dataIso %>"><%= dataFormatata %></time>
+                        </li>
+                        <li><span class="nume-caract">Semn de carte inclus:</span> <span class="val-semn-carte"><%= prod.semn_carte_inclus ? "Da" : "Nu" %></span></li>
                     </ul>
                 </article>
             <% } %>
-        </section>
-    </main>
+        </div>
+    </section>
+</main>   
 
     <%- include("../fragmente/footer") %>
 </body>
