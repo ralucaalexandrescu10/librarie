@@ -29,7 +29,133 @@
         <% if (listaProduse.length === 0) { %>
             <p class="mesaj-gol">Nu există produse în această categorie.</p>
         <% } %>
+<%
+            const preturi = listaProduse.map(p => Number(p.pret));
+            const pretMin = preturi.length ? Math.floor(Math.min(...preturi)) : 0;
+            const pretMax = preturi.length ? Math.ceil(Math.max(...preturi)) : 100;
 
+            const limbiUnice = [...new Set(listaProduse.map(p => p.limba).filter(Boolean))];
+            const edituriUnice = [...new Set(listaProduse.map(p => p.editura).filter(Boolean))];
+            const categoriiUnice = [...new Set(listaProduse.map(p => p.categorie).filter(Boolean))];
+
+            const setTeme = new Set();
+            for (let p of listaProduse) {
+                if (p.teme) {
+                    p.teme.split(",").forEach(t => {
+                        const temaCurata = t.trim();
+                        if (temaCurata) setTeme.add(temaCurata);
+                    });
+                }
+            }
+            const temeUnice = [...setTeme];
+        %>
+
+        <section id="sectiune-filtre" aria-label="Filtrare produse">
+            <h3>Filtrare cărți</h3>
+
+            <div class="grid-filtre">
+                <!-- 1. Input de tip text -->
+                <div class="grup-filtru">
+                    <label for="inp-nume">Nume carte:</label>
+                    <input type="text" id="inp-nume" placeholder="Caută după titlu..." value="">
+                </div>
+
+                <!-- 2. Input de tip range -->
+                <div class="grup-filtru">
+                    <label for="inp-pret">Preț maxim:</label>
+                    <div class="range-wrap">
+                        <span><%= pretMin %> lei</span>
+                        <input
+                            type="range"
+                            id="inp-pret"
+                            min="<%= pretMin %>"
+                            max="<%= pretMax %>"
+                            step="1"
+                            value="<%= pretMax %>"
+                        >
+                        <span><%= pretMax %> lei (<span id="val-range-pret"><%= pretMax %></span>)</span>
+                    </div>
+                </div>
+
+                <!-- 3. Datalist -->
+                <div class="grup-filtru">
+                    <label for="inp-editura">Editură:</label>
+                    <input list="lista-edituri" id="inp-editura" placeholder="Alege sau scrie editura..." value="">
+                    <datalist id="lista-edituri">
+                        <% for (let ed of edituriUnice) { %>
+                            <option value="<%= ed %>"></option>
+                        <% } %>
+                    </datalist>
+                </div>
+
+                <!-- 4. Grup de inputuri de tip radio -->
+                <fieldset class="grup-filtru">
+                    <legend>Semn de carte inclus:</legend>
+                    <label>
+                        <input type="radio" name="gr_semn" value="toate" checked>
+                        Oricare
+                    </label>
+                    <label>
+                        <input type="radio" name="gr_semn" value="da">
+                        Da
+                    </label>
+                    <label>
+                        <input type="radio" name="gr_semn" value="nu">
+                        Nu
+                    </label>
+                </fieldset>
+
+                <!-- 5. Grup de inputuri de tip checkbox -->
+                <fieldset class="grup-filtru">
+                    <legend>Limbă:</legend>
+                    <% for (let lmb of limbiUnice) { %>
+                        <label>
+                            <input type="checkbox" name="gr_limba" value="<%= lmb %>" checked>
+                            <%= lmb.charAt(0).toUpperCase() + lmb.slice(1) %>
+                        </label>
+                    <% } %>
+                </fieldset>
+
+                <!-- 6. Textarea -->
+                <div class="grup-filtru">
+                    <label for="inp-descriere">Cuvânt cheie în descriere:</label>
+                    <textarea id="inp-descriere" rows="2" placeholder="Ex: Barcelona, istorie, prietenie..."></textarea>
+                </div>
+
+                <!-- 7. Select simplu -->
+                <div class="grup-filtru">
+                    <label for="inp-categorie">Categorie:</label>
+                    <select id="inp-categorie">
+                        <option value="toate" selected>oricare</option>
+                        <% for (let cat of categoriiUnice) { %>
+                            <option value="<%= cat %>"><%= cat.replace(/_/g, " ") %></option>
+                        <% } %>
+                    </select>
+                </div>
+
+                <!-- 8. Select multiplu -->
+                <div class="grup-filtru">
+                    <label for="inp-teme">Teme (Ctrl + click pentru mai multe):</label>
+                    <select id="inp-teme" multiple size="4">
+                        <% for (let tm of temeUnice) { %>
+                            <option value="<%= tm %>" selected><%= tm %></option>
+                        <% } %>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", () => {
+                const inpPret = document.getElementById("inp-pret");
+                const valRangePret = document.getElementById("val-range-pret");
+                if (inpPret && valRangePret) {
+                    inpPret.addEventListener("input", () => {
+                        valRangePret.textContent = inpPret.value;
+                    });
+                }
+            });
+        </script>
         <div class="grid-produse">
             <% for (let prod of listaProduse) { %>
                 <%

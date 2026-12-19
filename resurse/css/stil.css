@@ -483,4 +483,79 @@ hr.hr-stilizat {
   .grid-produse {
     grid-template-columns: 1fr;
   }
+}
+ /* Sectiune filtre produse */
+#sectiune-filtre {
+  background-color: var(--culoare-secundara-1);
+  border: 2px solid var(--culoare-border);
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  padding: var(--padding-zona);
+  margin-block: 1rem 1.5rem;
+}
+
+#sectiune-filtre h3 {
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+}
+
+.grid-filtre {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.grup-filtru {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0.6rem;
+  border: 1px solid var(--culoare-border);
+  border-radius: 8px;
+  background-color: rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+}
+
+fieldset.grup-filtru {
+  padding-top: 0.25rem;
+}
+
+.grup-filtru legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 0.35rem;
+  font-weight: 700;
+  padding-inline: 0;
+}
+
+.grup-filtru > label {
+  font-weight: 600;
 } 
+
+.grup-filtru input[type="text"],
+.grup-filtru input[list],
+.grup-filtru textarea,
+.grup-filtru select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.4rem 0.5rem;
+  border-radius: 6px;
+  border: 1px solid var(--culoare-border);
+  background-color: var(--culoare-text-deschis);
+  color: var(--culoare-text-inchis);
+  font-family: inherit;
+}
+
+.range-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.range-wrap input[type="range"] {
+  flex: 1;
+  min-width: 80px;
+}
